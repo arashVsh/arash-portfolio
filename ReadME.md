@@ -31,13 +31,9 @@ A separate verifier for detecting adversarial inputs to a fixed classifier, eval
 
 A full-stack campus issue reporting platform with an interactive map, status updates, and a facilities staff dashboard. [Live site](https://problempatch.com/).
 
-### CalmChat
+### PromptShield
 
-An AI-assisted conversation prototype with web and desktop clients, a Java messaging backend, and optional NLP-based respectful rewrite suggestions. [Live app](https://calmchat.info/) · [GitHub](https://github.com/arashVsh/CalmChat).
-
-### JobPilot AI
-
-A Streamlit prototype for finding public job postings, comparing them with a résumé, and tracking applications. [GitHub](https://github.com/arashVsh/jobpilot_ai_mvp).
+PromptShield uses the Semantic Prompt-Response Anomaly Detector (SPRAD) to flag adversarial images from image–text similarity patterns. A lightweight detector combines prompt-graph features, deviations from clean images, and response stability while keeping the underlying vision-language model frozen. [GitHub](https://github.com/arashVsh/Adversarial_VLM).
 
 ### PaperWise AI
 
@@ -46,10 +42,6 @@ A deployed research paper RAG and LLMOps assistant supporting PDF upload, citati
 ### EvasionRL
 
 A deployed reinforcement learning security application demonstrating test-time evasion attacks against a DQN controlled MountainCar agent through clean and attacked rollouts.
-
-### PromptShield
-
-An adversarial image detection prototype for frozen vision-language models using structured prompts and semantic consistency features.
 
 ### AttackBench
 

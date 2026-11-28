@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 
 import {
   ArrowDown, ArrowDownToLine, ArrowRight, ArrowUp, ArrowUpRight, BookOpen,
   BrainCircuit, ChevronDown, Cloud, Code2, Copy, GraduationCap, HeartPulse,
-  Mail, MapPin, Menu, MessageCircle, Search, ShieldCheck, X,
+  Mail, MapPin, Menu, Search, ShieldCheck, X,
 } from "lucide-react";
 
 type IconType = ComponentType<{ size?: number; className?: string }>;
@@ -181,30 +181,15 @@ const projects: Project[] = [
     image: { src: "/projects/problempatch.webp", alt: "ProblemPatch’s landing page showing a campus door that won’t open.", width: 1000, height: 660 },
   },
   {
-    title: "CalmChat",
-    subtitle: "AI-Assisted Conversation Platform · Prototype",
-    date: "Aug 2026 - Oct 2026",
+    title: "PromptShield",
+    subtitle: "SPRAD · Detecting Adversarial Images from Image–Text Responses",
     description:
-      "A conversation platform designed to make interactions calmer and more supportive through a simple web and desktop interface. Further development is underway.",
+      "The Semantic Prompt-Response Anomaly Detector (SPRAD) flags adversarial images by analyzing how a frozen CLIP-style model matches each image to a fixed set of text prompts.",
     impact:
-      "Built a Java-based messaging backend, a web and desktop client, and an NLP service that can suggest respectful rewrites for harmful drafts, with optional LLM assistance.",
-    tech: ["Java", "NLP", "Large Language Models", "React", "FastAPI"],
-    github: "https://github.com/arashVsh/CalmChat",
-    live: "https://calmchat.info/",
-    category: "Software",
-    icon: MessageCircle,
-  },
-  {
-    title: "JobPilot AI",
-    subtitle: "Job Search and Application Tracker · Prototype",
-    description:
-      "A Streamlit app that finds public job postings, compares them with a résumé, and tracks applications.",
-    impact:
-      "Built résumé parsing, job-fit explanations, application tracking, follow-up reminders, and outreach drafts for users to review.",
-    tech: ["Python", "Streamlit", "pandas", "pypdf"],
-    github: "https://github.com/arashVsh/jobpilot_ai_mvp",
-    category: "Software",
-    image: { src: "/projects/jobpilot.png", alt: "JobPilot AI’s scanner dashboard with résumé upload and search controls.", width: 1920, height: 814 },
+      "Co-developed a lightweight multilayer perceptron that combines prompt-graph features, deviations from clean images, and response stability under mild image transformations. Evaluated on CIFAR-10, STL-10, and Tiny-ImageNet across three model backbones, including tests on attacks held out from training.",
+    tech: ["Python", "PyTorch", "OpenCLIP", "Vision-Language Models", "Anomaly Detection"],
+    github: "https://github.com/arashVsh/Adversarial_VLM",
+    category: "AI security",
   },
   {
     title: "PaperWise AI",
@@ -322,16 +307,6 @@ const projects: Project[] = [
     ],
     github: "https://github.com/arashVsh/EvasionRL",
     live: "https://arashvsh-evasionrl-app-najahp.streamlit.app/",
-    category: "AI security",
-  },
-  {
-    title: "PromptShield",
-    subtitle: "Adversarial Detection for Vision-Language Models",
-    description:
-      "An adversarial image detection prototype for vision-language models using structured prompts and semantic consistency features.",
-    impact: "Built the full pipeline: feature extraction, detector training, attack evaluation, ablations, and cross-model testing.",
-    tech: ["Python", "PyTorch", "OpenCLIP", "NumPy", "Scikit-learn"],
-    github: "https://github.com/arashVsh/PromptShield",
     category: "AI security",
   },
   {
@@ -786,7 +761,10 @@ function Hero() {
     <section className="shell hero" aria-labelledby="hero-title">
       <div className="hero-grid">
         <div className="hero-content">
-          <p className="availability"><span aria-hidden="true" /> Available for full-time roles</p>
+          <div className="availability-group">
+            <p className="availability"><span aria-hidden="true" /> Available for full-time roles</p>
+            <p className="relocation"><MapPin aria-hidden="true" size={15} /> Open to relocation</p>
+          </div>
           <h1 id="hero-title">{profile.name}</h1>
           <p className="hero-role">Machine learning developer</p>
           <p className="hero-description">{profile.shortBio}</p>
