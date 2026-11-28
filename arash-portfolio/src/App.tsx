@@ -141,33 +141,6 @@ const skills: SkillGroup[] = [
 
 const projects: Project[] = [
   {
-    title: "Ondiway",
-    subtitle: "Local Commerce and Food Delivery Platform",
-    date: "Jul 2026 - Present",
-    description:
-      "A local commerce platform with a public preview for discovering nearby restaurants and businesses.",
-    impact:
-      "Independently designed and built the full-stack platform, including the frontend, database, and REST APIs.",
-    tech: ["Django", "PostgreSQL", "JavaScript", "REST APIs"],
-    live: ondiwayUrl,
-    category: "Software",
-    image: { src: "/projects/ondiway-cover.webp", alt: "The Ondiway logo surrounded by icons for local shops, food, and delivery." },
-  },
-  {
-    title: "Learning to Verify",
-    subtitle: "Adversarial Example Detection · IEEE SSCI 2027 (accepted)",
-    date: "Nov 2026",
-    description:
-      "A machine learning defense that pairs a fixed image classifier with a separate verifier that checks its predictions.",
-    impact:
-      "Co-developed the verifier and evaluated its ability to detect adversarial inputs while preserving accuracy on clean images.",
-    tech: ["Python", "PyTorch", "Knowledge Distillation", "Robustness Evaluation"],
-    github: "https://github.com/arashVsh/learning-to-verify-ssci-2027",
-    paper: learningToVerifyPaper,
-    category: "AI security",
-    image: { src: "/projects/learning-to-verify.webp", alt: "Two glass lenses examining the same beam of light." },
-  },
-  {
     title: "ProblemPatch",
     subtitle: "Campus Issue Reporting and Facilities Management",
     date: "Sep 2026 - Oct 2026",
@@ -181,16 +154,28 @@ const projects: Project[] = [
     image: { src: "/projects/problempatch-cover.webp", alt: "A visitor standing outside a malfunctioning campus door." },
   },
   {
-    title: "PromptShield",
-    subtitle: "SPRAD · Detecting Adversarial Images from Image–Text Responses",
+    title: "Ondiway",
+    subtitle: "Local Commerce and Food Delivery Platform",
+    date: "Jul 2026 - Present",
     description:
-      "The Semantic Prompt-Response Anomaly Detector (SPRAD) flags adversarial images by analyzing how a frozen CLIP-style model matches each image to a fixed set of text prompts.",
+      "A local commerce platform with a public preview for discovering nearby restaurants and businesses.",
     impact:
-      "Co-developed a lightweight multilayer perceptron that combines prompt-graph features, deviations from clean images, and response stability under mild image transformations. Evaluated on CIFAR-10, STL-10, and Tiny-ImageNet across three model backbones, including tests on attacks held out from training.",
-    tech: ["Python", "PyTorch", "OpenCLIP", "Vision-Language Models", "Anomaly Detection"],
-    github: "https://github.com/arashVsh/Adversarial_VLM",
+      "Independently designed and built the full-stack platform, including the frontend, database, and REST APIs.",
+    tech: ["Django", "PostgreSQL", "JavaScript", "REST APIs"],
+    live: ondiwayUrl,
+    category: "Software",
+    image: { src: "/projects/ondiway-cover.webp", alt: "The Ondiway logo surrounded by icons for local shops, food, and delivery." },
+  },
+  {
+    title: "PhishGuard",
+    subtitle: "Phishing URL Detection App",
+    description:
+      "A mobile security app that helps users check suspicious links with validation, DNS lookup, SSL checks, and ML prediction.",
+    impact: "Built the Android client, backend API, detection logic, and confidence-based feedback flow.",
+    tech: ["Kotlin", "Python", "Flask", "Scikit-learn", "Retrofit"],
+    github: "https://github.com/arashVsh/PhishGuard",
     category: "AI security",
-    image: { src: "/projects/promptshield.webp", alt: "A mountain image beside translucent panes and a constellation of response points." },
+    image: { src: "/projects/phishguard.webp", alt: "A phone displaying a blue shield and a chain-link symbol." },
   },
   {
     title: "PaperWise AI",
@@ -205,70 +190,6 @@ const projects: Project[] = [
     live: "https://paperwise-ai.streamlit.app/",
     category: "Software",
     image: { src: "/projects/paperwise.webp", alt: "A magnifying glass and a blue bookmark on a stack of paper." },
-  },
-  {
-    title: "ChronosAttack",
-    subtitle: "Adversarial Tool Scheduling Attacks on LLM Agents",
-    description:
-      "An AI security project studying whether LLM-agent decisions can be changed by altering only the timing and order of authentic tool responses, without modifying their content.",
-    impact:
-      "Developed a delay-only scheduling attack and evaluated it across GPT-5.6 Sol, Gemini 3.6 Flash, DeepSeek V4 Flash, and Claude Sonnet 4.6 in stateful and stateless settings. The experiments found strong but model-dependent order sensitivity, including large decision shifts from small scheduling changes, and evaluated synchronization and order-consistency defenses.",
-    tech: [
-      "Python",
-      "Large Language Models",
-      "LLM Agents",
-      "Adversarial Machine Learning",
-      "AI Security",
-      "Robustness Evaluation",
-      "Asynchronous Systems",
-    ],
-    github: "https://github.com/arashVsh/ChronosAttack",
-    paper: chronosAttackPaper,
-    category: "AI security",
-    image: { src: "/projects/chronosattack.webp", alt: "Three glass markers on a track next to a clock." },
-  },
-  {
-    title: "CohortHijack",
-    subtitle: "Robustness of Single-Cell Annotation to Companion Cell Removal",
-    description:
-      "A robustness project studying whether cohort-dependent single-cell annotation can be manipulated by removing selected companion cells while leaving the target cell, trained model, and base prediction unchanged.",
-    impact:
-      "Developed random, structured, greedy, multi-start, and beam-search removal strategies across PBMC3K and Paul15, with mechanism ablations and CellTypist validation. The strongest multi-start attack changed 24.33% of linear-SVM targets while successful attacks required only small cohort removals and kept collateral changes low in the controlled pipeline.",
-    tech: [
-      "Python",
-      "Scanpy",
-      "CellTypist",
-      "Scikit-learn",
-      "Single-Cell RNA Sequencing",
-      "Adversarial Machine Learning",
-      "Robustness Evaluation",
-      "Search Algorithms",
-    ],
-    github: "https://github.com/arashVsh/CohortHijack",
-    paper: "https://arxiv.org/abs/2608.05900",
-    category: "Healthcare & research",
-    image: { src: "/projects/cohorthijack.webp", alt: "A highlighted cell within a small cluster of translucent cells." },
-  },
-  {
-    title: "ConformalShift",
-    subtitle: "Targeted Event Reordering Against Adaptive ECG Monitoring",
-    description:
-      "A healthcare AI security project showing that adaptive ECG monitoring systems can be attacked by changing only the order in which they receive authentic feedback from doctors.",
-    impact:
-      "Developed and evaluated an event-reordering attack that reduces the detection of important abnormal heartbeats without modifying ECG signals, heartbeat labels, model predictions, or doctors' feedback",
-    tech: [
-      "Python",
-      "Scikit-learn",
-      "Adaptive Conformal Prediction",
-      "Adversarial Machine Learning",
-      "ECG Analysis",
-      "Healthcare AI",
-      "Signal Processing",
-    ],
-    github: "https://github.com/arashVsh/ConformalShift-adversarial-ecg",
-    paper: "https://arxiv.org/abs/2608.03628",
-    category: "Healthcare & research",
-    image: { src: "/projects/conformalshift.webp", alt: "A stylized ECG waveform above two offset sheets of glass." },
   },
   {
     title: "My Sister's Portfolio",
@@ -293,29 +214,6 @@ const projects: Project[] = [
     image: { src: "/projects/sister-portfolio.webp", alt: "A colorful painted portrait from the portfolio’s art gallery." },
   },
   {
-    title: "EvasionRL",
-    subtitle: "Real-Time Evasion Attacks on Reinforcement Learning Agents",
-    description:
-      "A deployed Streamlit app that demonstrates test-time evasion attacks against a trained DQN-controlled MountainCar agent by perturbing the robot's observations.",
-    impact:
-      "Built a full DRL security demo with clean-vs-attacked rollouts, FGSM/PGD/random observation attacks, custom cloud-safe visualization, browser-side playback, and final attack summaries for user interpretation.",
-    tech: [
-      "Python",
-      "PyTorch",
-      "Stable-Baselines3",
-      "Gymnasium",
-      "Streamlit",
-      "NumPy",
-      "PIL",
-      "Adversarial ML",
-      "Deep Reinforcement Learning",
-    ],
-    github: "https://github.com/arashVsh/EvasionRL",
-    live: "https://arashvsh-evasionrl-app-najahp.streamlit.app/",
-    category: "AI security",
-    image: { src: "/projects/evasionrl.webp", alt: "A small cart on a U-shaped track with two paths tracing the slope." },
-  },
-  {
     title: "AttackBench",
     subtitle: "Adversarial Attack Visualization Tool",
     description:
@@ -327,15 +225,25 @@ const projects: Project[] = [
     image: { src: "/projects/attackbench.webp", alt: "Three sample tiles from AttackBench showing a handwritten digit and its comparison images." },
   },
   {
-    title: "PhishGuard",
-    subtitle: "Phishing URL Detection App",
+    title: "ConformalShift",
+    subtitle: "Targeted Event Reordering Against Adaptive ECG Monitoring",
     description:
-      "A mobile security app that helps users check suspicious links with validation, DNS lookup, SSL checks, and ML prediction.",
-    impact: "Built the Android client, backend API, detection logic, and confidence-based feedback flow.",
-    tech: ["Kotlin", "Python", "Flask", "Scikit-learn", "Retrofit"],
-    github: "https://github.com/arashVsh/PhishGuard",
-    category: "AI security",
-    image: { src: "/projects/phishguard.webp", alt: "A phone displaying a blue shield and a chain-link symbol." },
+      "A healthcare AI security project showing that adaptive ECG monitoring systems can be attacked by changing only the order in which they receive authentic feedback from doctors.",
+    impact:
+      "Developed and evaluated an event-reordering attack that reduces the detection of important abnormal heartbeats without modifying ECG signals, heartbeat labels, model predictions, or doctors' feedback",
+    tech: [
+      "Python",
+      "Scikit-learn",
+      "Adaptive Conformal Prediction",
+      "Adversarial Machine Learning",
+      "ECG Analysis",
+      "Healthcare AI",
+      "Signal Processing",
+    ],
+    github: "https://github.com/arashVsh/ConformalShift-adversarial-ecg",
+    paper: "https://arxiv.org/abs/2608.03628",
+    category: "Healthcare & research",
+    image: { src: "/projects/conformalshift.webp", alt: "A stylized ECG waveform above two offset sheets of glass." },
   },
   {
     title: "Enhanced Atrial Fibrillation Detection with Diffusion Models",
@@ -376,6 +284,98 @@ const projects: Project[] = [
     paper: "https://ieeexplore.ieee.org/abstract/document/10334666",
     category: "Healthcare & research",
     image: { src: "/projects/af-gan.webp", alt: "A cropped Poincaré recurrence plot from the project." },
+  },
+  {
+    title: "PromptShield",
+    subtitle: "SPRAD · Detecting Adversarial Images from Image–Text Responses",
+    description:
+      "The Semantic Prompt-Response Anomaly Detector (SPRAD) flags adversarial images by analyzing how a frozen CLIP-style model matches each image to a fixed set of text prompts.",
+    impact:
+      "Co-developed a lightweight multilayer perceptron that combines prompt-graph features, deviations from clean images, and response stability under mild image transformations. Evaluated on CIFAR-10, STL-10, and Tiny-ImageNet across three model backbones, including tests on attacks held out from training.",
+    tech: ["Python", "PyTorch", "OpenCLIP", "Vision-Language Models", "Anomaly Detection"],
+    github: "https://github.com/arashVsh/Adversarial_VLM",
+    category: "AI security",
+    image: { src: "/projects/promptshield.webp", alt: "A mountain image beside translucent panes and a constellation of response points." },
+  },
+  {
+    title: "ChronosAttack",
+    subtitle: "Adversarial Tool Scheduling Attacks on LLM Agents",
+    description:
+      "An AI security project studying whether LLM-agent decisions can be changed by altering only the timing and order of authentic tool responses, without modifying their content.",
+    impact:
+      "Developed a delay-only scheduling attack and evaluated it across GPT-5.6 Sol, Gemini 3.6 Flash, DeepSeek V4 Flash, and Claude Sonnet 4.6 in stateful and stateless settings. The experiments found strong but model-dependent order sensitivity, including large decision shifts from small scheduling changes, and evaluated synchronization and order-consistency defenses.",
+    tech: [
+      "Python",
+      "Large Language Models",
+      "LLM Agents",
+      "Adversarial Machine Learning",
+      "AI Security",
+      "Robustness Evaluation",
+      "Asynchronous Systems",
+    ],
+    github: "https://github.com/arashVsh/ChronosAttack",
+    paper: chronosAttackPaper,
+    category: "AI security",
+    image: { src: "/projects/chronosattack.webp", alt: "Three glass markers on a track next to a clock." },
+  },
+  {
+    title: "Learning to Verify",
+    subtitle: "Adversarial Example Detection · IEEE SSCI 2027 (accepted)",
+    date: "Nov 2026",
+    description:
+      "A machine learning defense that pairs a fixed image classifier with a separate verifier that checks its predictions.",
+    impact:
+      "Co-developed the verifier and evaluated its ability to detect adversarial inputs while preserving accuracy on clean images.",
+    tech: ["Python", "PyTorch", "Knowledge Distillation", "Robustness Evaluation"],
+    github: "https://github.com/arashVsh/learning-to-verify-ssci-2027",
+    paper: learningToVerifyPaper,
+    category: "AI security",
+    image: { src: "/projects/learning-to-verify.webp", alt: "Two glass lenses examining the same beam of light." },
+  },
+  {
+    title: "CohortHijack",
+    subtitle: "Robustness of Single-Cell Annotation to Companion Cell Removal",
+    description:
+      "A robustness project studying whether cohort-dependent single-cell annotation can be manipulated by removing selected companion cells while leaving the target cell, trained model, and base prediction unchanged.",
+    impact:
+      "Developed random, structured, greedy, multi-start, and beam-search removal strategies across PBMC3K and Paul15, with mechanism ablations and CellTypist validation. The strongest multi-start attack changed 24.33% of linear-SVM targets while successful attacks required only small cohort removals and kept collateral changes low in the controlled pipeline.",
+    tech: [
+      "Python",
+      "Scanpy",
+      "CellTypist",
+      "Scikit-learn",
+      "Single-Cell RNA Sequencing",
+      "Adversarial Machine Learning",
+      "Robustness Evaluation",
+      "Search Algorithms",
+    ],
+    github: "https://github.com/arashVsh/CohortHijack",
+    paper: "https://arxiv.org/abs/2608.05900",
+    category: "Healthcare & research",
+    image: { src: "/projects/cohorthijack.webp", alt: "A highlighted cell within a small cluster of translucent cells." },
+  },
+  {
+    title: "EvasionRL",
+    subtitle: "Real-Time Evasion Attacks on Reinforcement Learning Agents",
+    description:
+      "A deployed Streamlit app that demonstrates test-time evasion attacks against a trained DQN-controlled MountainCar agent by perturbing the robot's observations.",
+    impact:
+      "Built a full DRL security demo with clean-vs-attacked rollouts, FGSM/PGD/random observation attacks, custom cloud-safe visualization, browser-side playback, and final attack summaries for user interpretation.",
+    tech: [
+      "Python",
+      "PyTorch",
+      "Stable-Baselines3",
+      "Gymnasium",
+      "Streamlit",
+      "NumPy",
+      "PIL",
+      "Adversarial ML",
+      "Deep Reinforcement Learning",
+    ],
+    github: "https://github.com/arashVsh/EvasionRL",
+    live: "https://arashvsh-evasionrl-app-najahp.streamlit.app/",
+    category: "AI security",
+    image: { src: "/projects/evasionrl.webp", alt: "A small cart on a U-shaped track with two paths tracing the slope." },
   },
 ];
 
