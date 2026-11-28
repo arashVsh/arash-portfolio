@@ -1,22 +1,8 @@
-import { useState, type ComponentType } from "react";
-import { motion } from "framer-motion";
-
-import { FaYoutube } from "react-icons/fa";
+import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import {
-  Mail,
-  MapPin,
-  ExternalLink,
-  GraduationCap,
-  BriefcaseBusiness,
-  ShieldCheck,
-  BrainCircuit,
-  Code2,
-  Cloud,
-  Award,
-  BookOpen,
-  Users,
-  Menu,
-  X,
+  ArrowDown, ArrowDownToLine, ArrowRight, ArrowUp, ArrowUpRight, BookOpen,
+  BrainCircuit, ChevronDown, Cloud, Code2, Copy, GraduationCap, HeartPulse,
+  Mail, MapPin, Menu, MessageCircle, Search, ShieldCheck, X,
 } from "lucide-react";
 
 type IconType = ComponentType<{ size?: number; className?: string }>;
@@ -26,6 +12,8 @@ type SkillGroup = {
   icon: IconType;
   items: string[];
 };
+
+type ProjectCategory = "Software" | "AI security" | "Healthcare & research";
 
 type Project = {
   title: string;
@@ -37,7 +25,9 @@ type Project = {
   github?: string;
   paper?: string;
   live?: string;
-  imageDescription: string;
+  category: ProjectCategory;
+  image?: { src: string; alt: string; width: number; height: number };
+  icon?: IconType;
 };
 
 type Publication = {
@@ -45,6 +35,7 @@ type Publication = {
   venue: string;
   description: string;
   link: string;
+  alternateVersion?: { label: string; url: string };
 };
 
 type Experience = {
@@ -52,42 +43,31 @@ type Experience = {
   org: string;
   date: string;
   location?: string;
-  logo?: string;
   points: string[];
-  link?: string;
   links?: {
     label: string;
     url: string;
   }[];
 };
 
-type SectionHeaderProps = {
-  eyebrow: string;
-  title: string;
-  description?: string;
-};
-
-type LinkButtonProps = {
-  href: string;
-  children: React.ReactNode;
-  variant?: "primary" | "secondary";
-};
-
 const profile = {
   name: "Arash Vashagh",
-  title: "Machine Learning Developer | Research Assistant at UNB | CTO at Ondiway",
   location: "Fredericton, NB, Canada",
   email: "arash.vashagh@gmail.com",
   linkedin: "https://www.linkedin.com/in/arash-vashagh-23084923a/",
   github: "https://github.com/arashVsh",
   resumeUrl: "/Arash Vashagh - Resume.pdf",
+  graduationDate: "Dec 2026",
   googleScholar: "https://scholar.google.com/citations?user=yOVk_hcAAAAJ&hl=en",
   orcid: "https://orcid.org/0009-0001-4006-6683",
   shortBio:
-    "I turn adversarial machine learning research into practical AI systems, from research questions and evaluation to deployed applications.",
+    "I research how machine learning systems fail and how to make them more reliable. As CTO at Ondiway, I designed and built the company’s food delivery platform.",
 };
 
-const navItems = ["About", "Skills", "Projects", "Publications", "Experience", "Educator", "Contact"];
+const ondiwayUrl = "https://ondiway.com/";
+const learningToVerifyTitle = "Learning to Verify: Signature-Guided Training for Adaptive Adversarial Detection";
+const learningToVerifyPaper = "https://arxiv.org/abs/2611.25271";
+const chronosAttackPaper = "https://arxiv.org/abs/2609.27857";
 
 const skills: SkillGroup[] = [
   {
@@ -162,6 +142,32 @@ const skills: SkillGroup[] = [
 
 const projects: Project[] = [
   {
+    title: "Ondiway",
+    subtitle: "Local Commerce and Food Delivery Platform",
+    date: "Jul 2026 - Present",
+    description:
+      "A local commerce platform with a public preview for discovering nearby restaurants and businesses.",
+    impact:
+      "Independently designed and built the full-stack platform, including the frontend, database, and REST APIs.",
+    tech: ["Django", "PostgreSQL", "JavaScript", "REST APIs"],
+    live: ondiwayUrl,
+    category: "Software",
+    image: { src: "/projects/ondiway.webp", alt: "Ondiway’s public preview, with links for customers and merchants.", width: 1000, height: 660 },
+  },
+  {
+    title: "Learning to Verify",
+    subtitle: "Adversarial Example Detection · IEEE SSCI 2027 (accepted)",
+    date: "Nov 2026",
+    description:
+      "A machine learning defense that pairs a fixed image classifier with a separate verifier that checks its predictions.",
+    impact:
+      "Co-developed the verifier and evaluated its ability to detect adversarial inputs while preserving accuracy on clean images.",
+    tech: ["Python", "PyTorch", "Knowledge Distillation", "Robustness Evaluation"],
+    github: "https://github.com/arashVsh/learning-to-verify-ssci-2027",
+    paper: learningToVerifyPaper,
+    category: "AI security",
+  },
+  {
     title: "ProblemPatch",
     subtitle: "Campus Issue Reporting and Facilities Management",
     date: "Sep 2026 - Oct 2026",
@@ -171,7 +177,8 @@ const projects: Project[] = [
       "Created a dedicated facilities dashboard for managing reports and coordinating responses, with an emphasis on accessible interfaces and clear communication between campus users and staff.",
     tech: ["Full-Stack Development", "User Interface Design", "Database Management"],
     live: "https://problempatch.com/",
-    imageDescription: "Campus issue map, reporting form, and facilities staff dashboard.",
+    category: "Software",
+    image: { src: "/projects/problempatch.webp", alt: "ProblemPatch’s landing page showing a campus door that won’t open.", width: 1000, height: 660 },
   },
   {
     title: "CalmChat",
@@ -184,7 +191,20 @@ const projects: Project[] = [
     tech: ["Java", "NLP", "Large Language Models", "React", "FastAPI"],
     github: "https://github.com/arashVsh/CalmChat",
     live: "https://calmchat.info/",
-    imageDescription: "CalmChat messaging interface with an optional respectful rewrite suggestion.",
+    category: "Software",
+    icon: MessageCircle,
+  },
+  {
+    title: "JobPilot AI",
+    subtitle: "Job Search and Application Tracker · Prototype",
+    description:
+      "A Streamlit app that finds public job postings, compares them with a résumé, and tracks applications.",
+    impact:
+      "Built résumé parsing, job-fit explanations, application tracking, follow-up reminders, and outreach drafts for users to review.",
+    tech: ["Python", "Streamlit", "pandas", "pypdf"],
+    github: "https://github.com/arashVsh/jobpilot_ai_mvp",
+    category: "Software",
+    image: { src: "/projects/jobpilot.png", alt: "JobPilot AI’s scanner dashboard with résumé upload and search controls.", width: 1920, height: 814 },
   },
   {
     title: "PaperWise AI",
@@ -197,8 +217,8 @@ const projects: Project[] = [
     tech: ["Python", "NLP", "Streamlit", "Scikit-learn", "OpenAI API", "pypdf", "ReportLab"],
     github: "https://github.com/arashVsh/research-paper-ragops",
     live: "https://paperwise-ai.streamlit.app/",
-    imageDescription:
-      "Suggested image: a research assistant interface with PDF upload, question answering, citations, and export button.",
+    category: "Software",
+    icon: BookOpen,
   },
   {
     title: "ChronosAttack",
@@ -217,11 +237,10 @@ const projects: Project[] = [
       "Asynchronous Systems",
     ],
     github: "https://github.com/arashVsh/ChronosAttack",
-    paper: "https://www.researchsquare.com/article/rs-10854515/v1",
-    imageDescription:
-      "Suggested image: three authentic tool responses arriving at an LLM agent under a natural schedule and a delay-induced reordered schedule, leading to different final decisions while the tool content remains unchanged.",
+    paper: chronosAttackPaper,
+    category: "AI security",
   },
-    {
+  {
     title: "CohortHijack",
     subtitle: "Robustness of Single-Cell Annotation to Companion Cell Removal",
     description:
@@ -240,8 +259,7 @@ const projects: Project[] = [
     ],
     github: "https://github.com/arashVsh/CohortHijack",
     paper: "https://arxiv.org/abs/2608.05900",
-    imageDescription:
-      "Suggested image: an unchanged target cell surrounded by a query cohort, with selected companion cells removed and the target's refined annotation changing while its own expression profile and base prediction remain fixed.",
+    category: "Healthcare & research",
   },
   {
     title: "ConformalShift",
@@ -261,8 +279,7 @@ const projects: Project[] = [
     ],
     github: "https://github.com/arashVsh/ConformalShift-adversarial-ecg",
     paper: "https://arxiv.org/abs/2608.03628",
-    imageDescription:
-      "Suggested image: an adaptive ECG monitoring system receiving genuine doctor feedback in a changed order, causing an important abnormal heartbeat to be missed while the ECG signals and feedback remain unchanged.",
+    category: "Healthcare & research",
   },
   {
     title: "My Sister's Portfolio",
@@ -282,8 +299,8 @@ const projects: Project[] = [
       "Responsive Web Design",
     ],
     github: "https://github.com/arashVsh/my-sister-portfolio",
-    imageDescription:
-      "Suggested image: a polished portfolio homepage showing academic, research, art, music, awards, and contact sections across desktop and mobile layouts.",
+    live: "https://my-sister-portfolio.vercel.app/",
+    category: "Software",
   },
   {
     title: "EvasionRL",
@@ -305,8 +322,7 @@ const projects: Project[] = [
     ],
     github: "https://github.com/arashVsh/EvasionRL",
     live: "https://arashvsh-evasionrl-app-najahp.streamlit.app/",
-    imageDescription:
-      "Suggested image: two side-by-side MountainCar agents, one clean and one under adversarial observation attack, with a playback panel and final robustness summary.",
+    category: "AI security",
   },
   {
     title: "PromptShield",
@@ -316,8 +332,7 @@ const projects: Project[] = [
     impact: "Built the full pipeline: feature extraction, detector training, attack evaluation, ablations, and cross-model testing.",
     tech: ["Python", "PyTorch", "OpenCLIP", "NumPy", "Scikit-learn"],
     github: "https://github.com/arashVsh/PromptShield",
-    imageDescription:
-      "Suggested image: a clean abstract graphic showing an image encoder connected to text prompts, semantic similarity scores, and a detector output.",
+    category: "AI security",
   },
   {
     title: "AttackBench",
@@ -327,8 +342,7 @@ const projects: Project[] = [
     impact: "Connected a JavaFX interface to a Python/PyTorch backend through FastAPI, turning ML experiments into an interactive app.",
     tech: ["Java", "JavaFX", "Python", "PyTorch", "FastAPI"],
     github: "https://github.com/arashVsh/AttackBench---Scripts",
-    imageDescription:
-      "Suggested image: a screenshot-style UI mockup showing original image, adversarial image, confidence bars, and attack settings.",
+    category: "AI security",
   },
   {
     title: "PhishGuard",
@@ -338,8 +352,7 @@ const projects: Project[] = [
     impact: "Built the Android client, backend API, detection logic, and confidence-based feedback flow.",
     tech: ["Kotlin", "Python", "Flask", "Scikit-learn", "Retrofit"],
     github: "https://github.com/arashVsh/PhishGuard",
-    imageDescription:
-      "Suggested image: a mobile app screenshot mockup showing a URL input field, risk score, and safety recommendation.",
+    category: "AI security",
   },
   {
     title: "Enhanced Atrial Fibrillation Detection with Diffusion Models",
@@ -358,8 +371,7 @@ const projects: Project[] = [
     ],
     github: "https://github.com/arashVsh/Atrial_Fibrillation_Detection_Using_Diffusion_Models",
     paper: "https://ieeexplore.ieee.org/abstract/document/10326310",
-    imageDescription:
-      "Suggested image: an ECG signal transformed into a 2D Poincaré plot, followed by diffusion-based sample generation and a CNN atrial fibrillation classifier.",
+    category: "Healthcare & research",
   },
   {
     title: "Atrial Fibrillation Detection with GAN-Based Data Augmentation",
@@ -378,14 +390,27 @@ const projects: Project[] = [
     ],
     github: "https://github.com/arashVsh/Atrial_Fibrillation_Detection_Using_GAN_Based_Augmentation",
     paper: "https://ieeexplore.ieee.org/abstract/document/10334666",
-    imageDescription:
-      "Suggested image: an ECG signal converted into a Poincaré recurrence plot, with GAN-based minority-class augmentation feeding a CNN classifier.",
+    category: "Healthcare & research",
   },
 ];
 
 
 
 const publications: Publication[] = [
+  {
+    title: "Gender-Based Violence and Artificial Intelligence: An Interdisciplinary Survey with a Focus on Iran and Persian NLP",
+    venue: "Preprints.org preprint · November 2026",
+    description:
+      "Examines how gender-based violence in Iran is reported, documented, and represented in Persian-language datasets. Proposes ways to preserve context and uncertainty when evaluating NLP systems.",
+    link: "https://www.preprints.org/manuscript/202611.2643",
+  },
+  {
+    title: learningToVerifyTitle,
+    venue: "Accepted at IEEE SSCI 2027 · arXiv preprint, November 2026",
+    description:
+      "Co-authored with Roozbeh Razavi-Far. The study evaluates a separate verifier trained to detect adversarial inputs to a fixed classifier and measures its accuracy on clean images.",
+    link: learningToVerifyPaper,
+  },
   {
     title: "Evaluating Security Claims in LLM Systems: A Survey of Adversarial Attacks and Defenses",
     venue: "Preprints.org preprint · October 2026",
@@ -409,10 +434,14 @@ const publications: Publication[] = [
   },
   {
     title: "ChronosAttack: Adversarial Tool Scheduling Attacks on LLM Agents",
-    venue: "Research Square · August 2026",
+    venue: "arXiv preprint · 2026",
     description:
-      "Introduces a delay-only scheduling attack against tool-using LLM agents. ChronosAttack changes when authentic tool responses arrive without modifying, adding, removing, or accelerating them, and evaluates order sensitivity across GPT-5.6 Sol, Gemini 3.6 Flash, DeepSeek V4 Flash, and Claude Sonnet 4.6.",
-    link: "https://www.researchsquare.com/article/rs-10854515/v1",
+      "Studies how the delivery order of authentic tool responses can change decisions in tool-using LLM agents. The Research Square revision is co-authored with Masih Moafi.",
+    link: chronosAttackPaper,
+    alternateVersion: {
+      label: "Research Square revision · October 2026",
+      url: "https://doi.org/10.21203/rs.3.rs-10854515/v2",
+    },
   },
   {
     title: "CohortHijack: Robustness of Single-Cell Annotation to Companion Cell Removal",
@@ -463,21 +492,24 @@ const experiences: Experience[] = [
   {
     role: "Chief Technology Officer (CTO)",
     org: "Ondiway",
-    date: "Aug 2026 - Present",
-    location: "Fredericton, New Brunswick, Canada",
+    date: "Jul 2026 - Present",
+    location: "Fredericton, New Brunswick, Canada · Hybrid, part-time",
     points: [
-      "Part of the founding team at Ondiway, leading technical direction and product development.",
-      "Responsible for technology strategy, platform planning, and system design as we prepare for launch.",
+      "Lead technical direction and product development as a member of the founding team.",
+      "Independently designed and built the food delivery platform using Django, PostgreSQL, JavaScript, and REST APIs.",
     ],
+    links: [{ label: "Ondiway site", url: ondiwayUrl }],
   },
   {
     role: "Graduate Research Assistant / Team Lead",
     org: "University of New Brunswick & Trustworthy and Secure AI Lab",
-    date: "Sep 2024 - Present",
+    date: "Sep 2024 - Dec 2026",
+    location: "Fredericton, New Brunswick, Canada",
     points: [
       "Conducting MSc thesis research in adversarial machine learning, focusing on attacks, detection, robustness, and trustworthy AI.",
       "Developed ChronosAttack, a delay-only tool-scheduling attack showing that the order of authentic tool responses can change LLM-agent decisions across multiple model families.",
       "Co-authored a survey on adversarial attacks and another survey on defense mechanisms.",
+      "Co-authored Learning to Verify, a study on adapting adversarial-input detection to a separate verifier, accepted at IEEE SSCI 2027.",
       "Developed adversarial image detection and detector-transfer methods described in two October 2026 arXiv preprints.",
       "Develop an adversarial attack on multimodal fusion models, with manuscript in progress.",
       "Co-authored CohortHijack, a study showing that an AI system can change how it labels a cell when some surrounding cells are removed, even though the cell itself is unchanged.",
@@ -495,8 +527,12 @@ const experiences: Experience[] = [
         url: "https://www.preprints.org/manuscript/202607.1022",
       },
       {
-        label: "ChronosAttack Publication",
-        url: "https://www.researchsquare.com/article/rs-10854515/v1",
+        label: "ChronosAttack Preprint",
+        url: chronosAttackPaper,
+      },
+      {
+        label: "Learning to Verify Preprint",
+        url: learningToVerifyPaper,
       },
       {
         label: "ChronosAttack GitHub",
@@ -528,11 +564,12 @@ const experiences: Experience[] = [
   {
     role: "Graduate Teaching Assistant",
     org: "University of New Brunswick",
-    date: "Jan 2025 - Present",
+    date: "Jan 2025 - Dec 2026",
+    location: "Fredericton, New Brunswick, Canada",
     points: [
       "Supported Data Communication and Network Modeling (Fall 2025 and Fall 2026), Software Engineering (Winter 2026), and Data Science for Big Data Analytics.",
       "Helped students with Java, Python, programming concepts, debugging, and technical problem solving.",
-      "Assisted with instruction and grading.",
+      "Supported lab sessions, graded coursework, and invigilated exams.",
     ],
   },
   {
@@ -557,7 +594,8 @@ const experiences: Experience[] = [
   {
     role: "Research Assistant",
     org: "Isfahan University of Technology",
-    date: "Jun 2022 - Jul 2023",
+    date: "Feb 2021 - Feb 2024",
+    location: "Isfahan, Iran",
     points: [
       "Conducted machine learning and healthcare research resulting in two IEEE publications.",
       "Worked on model design, data preprocessing, experimental evaluation, paper writing, and conference presentation.",
@@ -609,11 +647,10 @@ const certifications: string[] = [
   "DeepLearning.AI - Agentic AI",
   "CompTIA Security+",
   "CompTIA Data+",
+  "CompTIA DataSys+",
   "CompTIA Project Management Essentials",
   "Google Cloud Digital Leader",
 ];
-
-const pendingCertification = "CompTIA DataSys+ beta exam completed; results pending";
 
 const honorsAwards = [
   {
@@ -629,7 +666,6 @@ const honorsAwards = [
 
 const educatorCourse = {
   title: "AI Security and Adversarial Machine Learning Course",
-  subtitle: "Persian technical course for AI security learners",
   description:
     "I am creating a Persian technical course on AI Security and Adversarial Machine Learning to support Persian-speaking learners who face language barriers when studying advanced AI topics.",
   details: [
@@ -641,610 +677,506 @@ const educatorCourse = {
   github: "https://github.com/arashVsh/AML_Course_Persian",
 };
 
-function SectionHeader({ eyebrow, title, description }: SectionHeaderProps) {
+
+const navItems = [
+  { id: "projects", label: "Work" },
+  { id: "publications", label: "Research" },
+  { id: "experience", label: "Experience" },
+  { id: "about", label: "About" },
+];
+
+const projectFilters = ["All work", "Software", "AI security", "Healthcare & research"] as const;
+const projectIcons: Record<ProjectCategory, IconType> = {
+  Software: Code2,
+  "AI security": ShieldCheck,
+  "Healthcare & research": HeartPulse,
+};
+const featuredProjectCount = 6;
+const featuredPublicationCount = 5;
+
+const education = [
+  {
+    name: "University of New Brunswick",
+    date: "Sep 2024 – " + profile.graduationDate + " (expected)",
+    detail: "MSc in Computer Science, specializing in adversarial machine learning.",
+    logo: "/logos/unb-logo.jpg",
+  },
+  {
+    name: "Isfahan University of Technology",
+    date: "Sep 2019 – Feb 2024",
+    detail: "BSc in Computer Engineering with a minor in Intelligent Systems.",
+    logo: "/logos/iut-logo.png",
+  },
+  {
+    name: "Trustworthy and Secure AI Lab",
+    date: "Oct 2025 – Dec 2026",
+    detail: "Team lead for graduate student coordination, educational content, and lab communications.",
+    logo: "/logos/tsai-lab.png",
+  },
+];
+
+function SectionHeading({ id, title, children }: { id: string; title: string; children?: ReactNode }) {
   return (
-    <div className="mx-auto mb-10 max-w-3xl text-center">
-      <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-500">{eyebrow}</p>
-      <h2 className="text-3xl font-bold tracking-tight text-slate-950 md:text-4xl">{title}</h2>
-      {description && <p className="mt-4 text-base leading-7 text-slate-600">{description}</p>}
+    <div className="section-heading">
+      <h2 id={id}>{title}</h2>
+      {children}
     </div>
   );
 }
 
-function LinkButton({ href, children, variant = "primary" }: LinkButtonProps) {
-  const base = "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition";
-  const styles =
-    variant === "primary"
-      ? "bg-slate-950 text-white shadow-lg shadow-slate-900/20 hover:-translate-y-0.5 hover:bg-slate-800"
-      : "border border-slate-200 bg-white/70 text-slate-800 hover:-translate-y-0.5 hover:border-cyan-300 hover:text-cyan-700";
-
+function ExternalLink({ href, children, className = "text-link" }: {
+  href: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className={`${base} ${styles}`}>
-      {children}
+    <a className={className} href={href} target="_blank" rel="noreferrer">
+      {children} <ArrowUpRight aria-hidden="true" size={15} />
     </a>
   );
 }
 
-export default function App() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [toastMessage, setToastMessage] = useState("");
+function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,#cffafe,transparent_35%),linear-gradient(180deg,#f8fafc,#ffffff)] text-slate-900">
-      <header className="sticky top-0 z-50 border-b border-white/60 bg-white/75 backdrop-blur-xl">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-          <a href="#top" className="text-lg font-black tracking-tight text-slate-950">
-            Arash<span className="text-cyan-600">.</span>
-          </a>
-
-          <div className="hidden items-center gap-7 md:flex">
-            {navItems.map((item) => (
-              <a key={item} href={`#${item.toLowerCase()}`} className="text-sm font-medium text-slate-600 hover:text-cyan-600">
-                {item}
-              </a>
-            ))}
-          </div>
-
-          <button className="rounded-xl border border-slate-200 p-2 md:hidden" onClick={() => setMobileOpen(!mobileOpen)}>
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+    <header className="site-header" onKeyDown={(event) => {
+      if (event.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    }}>
+      <div className="shell header-inner">
+        <a className="wordmark" href="#top" onClick={() => setMenuOpen(false)}>
+          <span className="monogram" aria-hidden="true">AV</span>
+          Arash Vashagh
+        </a>
+        <nav className="desktop-nav" aria-label="Main">
+          {navItems.map(({ id, label }) => <a key={id} href={"#" + id}>{label}</a>)}
         </nav>
+        <a className="button button-outline header-contact" href="#contact">
+          Get in touch <ArrowUpRight aria-hidden="true" size={16} />
+        </a>
+        <button
+          ref={menuButton}
+          className="icon-button mobile-toggle"
+          type="button"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
+        </button>
+      </div>
+      <nav id="mobile-navigation" className="shell mobile-nav" aria-label="Mobile" hidden={!menuOpen}>
+        {[...navItems, { id: "contact", label: "Contact" }].map(({ id, label }) => (
+          <a key={id} href={"#" + id} onClick={() => setMenuOpen(false)}>
+            {label} <ArrowRight aria-hidden="true" size={17} />
+          </a>
+        ))}
+      </nav>
+    </header>
+  );
+}
 
-        {mobileOpen && (
-          <div className="border-t border-slate-100 bg-white px-5 py-4 md:hidden">
-            {navItems.map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                onClick={() => setMobileOpen(false)}
-                className="block rounded-xl px-3 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50"
-              >
-                {item}
-              </a>
+function Hero() {
+  return (
+    <section className="shell hero" aria-labelledby="hero-title">
+      <div className="hero-grid">
+        <div className="hero-content">
+          <p className="availability"><span aria-hidden="true" /> Available for full-time roles</p>
+          <h1 id="hero-title">{profile.name}</h1>
+          <p className="hero-role">Machine learning developer</p>
+          <p className="hero-description">{profile.shortBio}</p>
+          <div className="actions hero-actions">
+            <a className="button button-primary" href="#projects">
+              Explore my work <ArrowDown aria-hidden="true" size={17} />
+            </a>
+            <a className="button button-outline" href={profile.resumeUrl} download>
+              Download résumé <ArrowDownToLine aria-hidden="true" size={17} />
+            </a>
+          </div>
+          <div className="hero-links">
+            <ExternalLink href={profile.github}>GitHub</ExternalLink>
+            <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
+            <ExternalLink href={profile.googleScholar}>Google Scholar</ExternalLink>
+          </div>
+        </div>
+        <figure className="portrait">
+          <div className="portrait-ring" aria-hidden="true" />
+          <img src="/profile.jpg" alt="Arash Vashagh" width="400" height="400" fetchPriority="high" />
+          <figcaption><MapPin aria-hidden="true" size={15} /> {profile.location}</figcaption>
+        </figure>
+      </div>
+
+      <dl className="hero-facts">
+        <div><dt>Expected graduation</dt><dd>MSc, {profile.graduationDate}</dd></div>
+        <div><dt>Research</dt><dd><a href="#publications">{publications.length} papers <ArrowRight aria-hidden="true" size={16} /></a></dd></div>
+        <div><dt>Teaching</dt><dd>400+ students mentored</dd></div>
+      </dl>
+    </section>
+  );
+}
+
+function ProjectArtwork({ project }: { project: Project }) {
+  if (project.image) {
+    return <img className="project-image" {...project.image} loading="lazy" />;
+  }
+
+  if (project.title === "Learning to Verify") {
+    return (
+      <div className="project-art verifier-art">
+        <span className="verifier-node"><BrainCircuit size={24} aria-hidden="true" /> Classifier</span>
+        <ArrowRight size={20} aria-hidden="true" />
+        <span className="verifier-node"><ShieldCheck size={24} aria-hidden="true" /> Verifier</span>
+      </div>
+    );
+  }
+
+  const Icon = project.icon ?? projectIcons[project.category];
+  return <div className="project-art category-art" data-category={project.category} aria-hidden="true"><Icon size={35} /></div>;
+}
+
+function ProjectsSection() {
+  const [filter, setFilter] = useState<(typeof projectFilters)[number]>("All work");
+  const [showAll, setShowAll] = useState(false);
+  const [selected, setSelected] = useState<Project | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  const matching = filter === "All work" ? projects : projects.filter((project) => project.category === filter);
+  const visible = showAll ? matching : matching.slice(0, featuredProjectCount);
+
+  useEffect(() => {
+    if (selected && !dialog.current?.open) dialog.current?.showModal();
+  }, [selected]);
+
+  return (
+    <section id="projects" className="section work-section" tabIndex={-1} aria-labelledby="work-heading">
+      <div className="shell">
+        <SectionHeading id="work-heading" title="Selected work">
+          <p>Software I’ve shipped and research prototypes I’ve built.</p>
+        </SectionHeading>
+        <div className="filter-bar">
+          <div className="filters" role="group" aria-label="Filter projects">
+            {projectFilters.map((item) => (
+              <button type="button" key={item} aria-pressed={item === filter} onClick={() => {
+                setFilter(item);
+                setShowAll(false);
+              }}>{item}</button>
             ))}
           </div>
-        )}
-      </header>
-
-      <section id="top" className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-10 md:grid-cols-[1.05fr_0.95fr] md:py-16">
-        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <div className="mb-6 inline-flex flex-col gap-1 rounded-full border border-cyan-200 bg-cyan-50 px-4 py-3 text-sm font-semibold text-cyan-700">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-cyan-500" />
-              Available for full-time roles immediately
-            </div>
-
-            <div className="pl-4 text-cyan-600">
-              Open to relocation across Canada
-            </div>
-          </div>
-
-          <h1 className="max-w-4xl text-5xl font-black leading-tight tracking-tight text-slate-950 md:text-7xl">
-            Started with C++ at 15. Still hooked! ☕
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">{profile.shortBio}</p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <LinkButton href="#projects">See What I Built</LinkButton>
-            <LinkButton href={profile.resumeUrl} variant="secondary">
-              Download Resume <ExternalLink size={16} />
-            </LinkButton>
-            <LinkButton href="#contact" variant="secondary">
-              Contact Me <Mail size={16} />
-            </LinkButton>
-          </div>
-
-          <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-600">
-            <span className="inline-flex items-center gap-2"><MapPin size={16} /> {profile.location}</span>
-            <a className="inline-flex items-center gap-2 hover:text-cyan-700" href={profile.linkedin} target="_blank" rel="noreferrer"><ExternalLink size={16} /> LinkedIn</a>
-            <a
-              className="inline-flex items-center gap-2 hover:text-cyan-700"
-              href={profile.googleScholar}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <ExternalLink size={16} /> Google Scholar
-            </a>
-            <a className="inline-flex items-center gap-2 hover:text-cyan-700" href={profile.github} target="_blank" rel="noreferrer"><ExternalLink size={16} /> GitHub</a>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="relative"
-        >
-          <div className="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-cyan-200 via-blue-100 to-white blur-2xl" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-white bg-white/80 p-6 shadow-2xl shadow-slate-900/10 backdrop-blur md:-mt-24"><div className="rounded-[1.5rem] bg-slate-950 p-6 text-white">
-            <img
-              src="/profile.jpg"
-              alt="Arash Vashagh"
-              className="mb-6 h-32 w-32 rounded-full border-4 border-cyan-300 object-cover shadow-xl"
-            />
-
-            <div className="mb-8 flex items-center justify-between">
-              <div>
-                <p className="text-sm text-cyan-300">Portfolio Snapshot</p>
-                <h3 className="mt-1 text-2xl font-bold">{profile.name}</h3>
-              </div>
-              <BrainCircuit className="text-cyan-300" size={34} />
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[
-                ["Focus", "Adversarial ML"],
-                ["Degree", "MSc CS"],
-                ["Teaching", "400+ students"],
-                ["Publications", "10 papers"],
-              ].map(([label, value]) => (
-                <div key={label} className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                  <p className="text-xs uppercase tracking-widest text-slate-400">{label}</p>
-                  <p className="mt-2 text-lg font-semibold">{value}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-5 text-sm leading-6 text-cyan-50">
-              Machine Learning • Cybersecurity • Software Engineering
-            </div>
-          </div>
-          </div>
-        </motion.div>
-      </section>
-
-      <section id="about" className="mx-auto max-w-7xl px-5 py-16">
-        <div className="grid gap-6 md:grid-cols-3">
-          {[
-            { icon: GraduationCap, title: "Graduate Researcher", text: "UNB research assistant and team lead focused on adversarial machine learning and trustworthy AI." },
-            {
-              icon: Users,
-              title: "Educator & Team Lead",
-              text: "Teaching assistant, lab team lead, and creator of a Persian AI Security course for learners facing language barriers.",
-            },
-            { icon: BriefcaseBusiness, title: "CTO & Product Builder", text: "Founding team member at Ondiway, leading technical strategy, platform planning, and system design." },
-          ].map((card) => {
-            const Icon = card.icon;
-            return (
-              <div key={card.title} className="rounded-3xl border border-slate-100 bg-white p-6 shadow-xl shadow-slate-900/5">
-                <div className="mb-5 inline-flex rounded-2xl bg-cyan-50 p-3 text-cyan-700"><Icon size={26} /></div>
-                <h3 className="text-xl font-bold text-slate-950">{card.title}</h3>
-                <p className="mt-3 leading-7 text-slate-600">{card.text}</p>
-              </div>
-            );
-          })}
+          <p className="result-count" aria-live="polite">Showing {visible.length} of {matching.length} projects</p>
         </div>
-      </section>
 
-
-      <section id="skills" className="bg-slate-950 px-5 py-20 text-white">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader
-            eyebrow="Skills"
-            title="Technical strengths"
-            description="A practical mix of machine learning, software development, cloud tools, and cybersecurity."
-          />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {skills.map((group) => {
-              const Icon = group.icon;
-              return (
-                <div key={group.title} className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
-                  <Icon className="text-cyan-300" size={30} />
-                  <h3 className="mt-5 text-xl font-bold">{group.title}</h3>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <span key={item} className="rounded-full bg-white/10 px-3 py-1 text-xs text-slate-200">{item}</span>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" className="mx-auto max-w-7xl px-5 py-20">
-        <SectionHeader
-          eyebrow="Projects"
-          title="Proof that I can build"
-          description="A few practical projects that show I can design systems, write code, connect frontends to backends, evaluate ML models, and explain technical work clearly."
-        />
-        <div className="grid gap-7 lg:grid-cols-3">
-          {projects.map((project) => (
-            <article key={project.title} className="group overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-xl shadow-slate-900/5 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-900/10">
-              <div className="h-48 bg-gradient-to-br from-slate-950 via-slate-800 to-cyan-800 p-5 text-white">
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-white/5 p-4">
-                  <div>
-                    <p className="text-sm text-cyan-200">{project.subtitle}</p>
-                    {project.date && <p className="mt-2 text-xs text-slate-300">{project.date}</p>}
-                  </div>
-                  <h3 className="text-3xl font-black">{project.title}</h3>
-                </div>
-              </div>
-              <div className="p-6">
-                <p className="leading-7 text-slate-600">{project.description}</p>
-                <p className="mt-4 rounded-2xl bg-slate-50 p-4 text-sm leading-6 text-slate-600">{project.impact}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.tech.map((tech) => (
-                    <span key={tech} className="rounded-full border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600">{tech}</span>
-                  ))}
-                </div>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  {project.github && <LinkButton href={project.github} variant="secondary"><ExternalLink size={16} /> GitHub</LinkButton>}
-                  {project.live && <LinkButton href={project.live} variant="secondary"><ExternalLink size={16} /> Live App</LinkButton>}
-                  {project.paper && <LinkButton href={project.paper} variant="secondary"><BookOpen size={16} /> Paper</LinkButton>}
-                </div>
+        <div className="project-grid" id="project-results">
+          {visible.map((project) => (
+            <article className="project-card" key={project.title}>
+              <div className="project-visual"><ProjectArtwork project={project} /></div>
+              <div className="project-content">
+                <p className="category-label">{project.category}</p>
+                <h3>{project.title}</h3>
+                <p className="project-subtitle">{project.subtitle}</p>
+                <p className="project-description">{project.description}</p>
+                <button
+                  className="project-details"
+                  type="button"
+                  aria-label={"View project details for " + project.title}
+                  aria-haspopup="dialog"
+                  onClick={() => setSelected(project)}
+                >
+                  View project <span><ArrowUpRight aria-hidden="true" size={18} /></span>
+                </button>
               </div>
             </article>
           ))}
         </div>
-      </section>
 
-      <section id="publications" className="bg-slate-50 px-5 py-20">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader
-            eyebrow="Publications"
-            title="Research with practical direction"
-            description="I have research experience, but I present it as evidence of deep problem-solving, technical writing, and the ability to understand complex systems."
-          />
-          <div className="grid gap-5">
-            {publications.map((pub) => (
-              <a key={pub.title} href={pub.link} target="_blank" rel="noreferrer" className="rounded-3xl border border-slate-100 bg-white p-6 shadow-lg shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-cyan-200">
-                <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                  <div>
-                    <p className="text-sm font-semibold text-cyan-700">{pub.venue}</p>
-                    <h3 className="mt-2 text-xl font-bold text-slate-950">{pub.title}</h3>
-                    <p className="mt-3 leading-7 text-slate-600">{pub.description}</p>
-                  </div>
-                  <ExternalLink className="shrink-0 text-slate-400" size={22} />
-                </div>
-              </a>
-            ))}
+        {matching.length > featuredProjectCount && (
+          <div className="section-more">
+            <button type="button" className="button button-outline" aria-controls="project-results" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
+              {showAll ? "Show fewer projects" : "Show all " + matching.length + " projects"}
+              {showAll ? <ArrowUp aria-hidden="true" size={16} /> : <ArrowDown aria-hidden="true" size={16} />}
+            </button>
           </div>
+        )}
+      </div>
 
-          <h3 className="mt-12 mb-5 text-2xl font-bold text-slate-950">
-            Ongoing Research & Engineering Work
-          </h3>
-
-          <div className="space-y-4">
-            {[
-              {
-                title:
-                  "FusionBreak: Selectively Attacking Multimodal Fusion While Preserving Unimodal Decisions",
-                status: "Under review at ICLR 2027",
-              },
-              {
-                title:
-                  "Learning to Verify: Signature-Guided Detection of Adaptive Adversarial Examples",
-                status: "Under review at IEEE SSCI 2027",
-              },
-            ].map((paper) => (
-              <div
-                key={paper.title}
-                className="rounded-2xl border border-slate-100 bg-white p-5 shadow-md shadow-slate-900/5"
-              >
-                <h4 className="text-lg font-bold text-slate-950">
-                  {paper.title}
-                </h4>
-
-                <p className="mt-2 text-sm font-medium text-cyan-700">
-                  {paper.status}
-                </p>
+      <dialog
+        ref={dialog}
+        className="project-dialog"
+        aria-labelledby="project-dialog-title"
+        onClose={() => setSelected(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <button className="icon-button dialog-close" type="button" aria-label="Close project details" onClick={() => dialog.current?.close()}>
+          <X size={22} aria-hidden="true" />
+        </button>
+        <div className="dialog-content">
+          <p className="category-label">{selected?.category}{selected?.date && " · " + selected.date}</p>
+          <h2 id="project-dialog-title">{selected?.title}</h2>
+          {selected && (
+            <>
+              <p className="dialog-subtitle">{selected.subtitle}</p>
+              <p>{selected.description}</p>
+              <h3>My contribution</h3>
+              <p>{selected.impact}</p>
+              <ul className="tags" aria-label="Technologies">{selected.tech.map((item) => <li key={item}>{item}</li>)}</ul>
+              <div className="actions">
+                {selected.live && <ExternalLink className="button button-primary" href={selected.live}>Visit project site</ExternalLink>}
+                {selected.github && <ExternalLink className="button button-outline" href={selected.github}>GitHub</ExternalLink>}
+                {selected.paper && <ExternalLink className="button button-outline" href={selected.paper}>Read paper</ExternalLink>}
               </div>
-            ))}
-          </div>
+            </>
+          )}
         </div>
-      </section>
+      </dialog>
+    </section>
+  );
+}
 
-      <section id="experience" className="mx-auto max-w-7xl px-5 py-20">
-        <SectionHeader eyebrow="Experience" title="Experience that transfers to industry" />
-        <div className="grid gap-8 lg:grid-cols-[1fr_0.75fr]">
-          <div className="space-y-5">
-            {experiences.map((exp) => (
-              <div key={`${exp.role}-${exp.org}`} className="rounded-3xl border border-slate-100 bg-white p-6 shadow-lg shadow-slate-900/5">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="flex items-start gap-4">
-                    {exp.logo && (
-                      <img
-                        src={exp.logo}
-                        alt={`${exp.org} logo`}
-                        className="h-14 w-14 shrink-0 rounded-xl border border-slate-100 bg-white object-contain p-1.5"
-                      />
-                    )}
-                    <div>
-                      <h3 className="text-xl font-bold text-slate-950">{exp.role}</h3>
-                      <p className="mt-1 text-cyan-700">{exp.org}</p>
-                      {exp.location && (
-                        <p className="mt-1 text-sm text-slate-500">{exp.location}</p>
-                      )}
-                    </div>
+function PublicationsSection() {
+  const [search, setSearch] = useState("");
+  const [showAll, setShowAll] = useState(false);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const terms = search.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const matching = publications.filter((paper) => {
+    const searchable = (paper.title + " " + paper.venue + " " + paper.description).toLowerCase();
+    return terms.every((term) => searchable.includes(term));
+  });
+  const visible = showAll || terms.length > 0 ? matching : matching.slice(0, featuredPublicationCount);
+
+  return (
+    <section id="publications" className="section research-section" tabIndex={-1} aria-labelledby="research-heading">
+      <div className="shell">
+        <SectionHeading id="research-heading" title="Publications">
+          <ExternalLink href={profile.googleScholar}>Google Scholar</ExternalLink>
+        </SectionHeading>
+        <div className="research-tools">
+          <label className="search-field">
+            <Search aria-hidden="true" size={20} />
+            <span className="sr-only">Search publications</span>
+            <input ref={searchInput} type="search" placeholder="Search by title, topic or year" value={search} onChange={(event) => setSearch(event.target.value)} />
+          </label>
+          <p className="result-count" aria-live="polite">Showing {visible.length} of {publications.length} papers</p>
+        </div>
+
+        {visible.length > 0 ? (
+          <div className="publication-list" id="publication-results">
+            {visible.map((paper) => (
+              <details className="paper" key={paper.title}>
+                <summary>
+                  <span className="paper-icon"><BookOpen size={21} aria-hidden="true" /></span>
+                  <span className="paper-heading">
+                    <span className="paper-venue">{paper.venue}</span>
+                    <span className="paper-title">{paper.title}</span>
+                  </span>
+                  <ChevronDown className="chevron" size={20} aria-hidden="true" />
+                </summary>
+                <div className="paper-body">
+                  <p>{paper.description}</p>
+                  <div className="actions">
+                    <ExternalLink href={paper.link}>Read paper</ExternalLink>
+                    {paper.alternateVersion && <ExternalLink href={paper.alternateVersion.url}>{paper.alternateVersion.label}</ExternalLink>}
                   </div>
-                  <p className="rounded-full bg-slate-50 px-4 py-2 text-sm text-slate-600">{exp.date}</p>
                 </div>
-                <ul className="mt-5 space-y-2 text-slate-600">
-                  {exp.points.map((point) => (
-                    <li key={point} className="flex gap-3 leading-7"><span className="mt-3 h-1.5 w-1.5 rounded-full bg-cyan-500" />{point}</li>
-                  ))}
-                </ul>
-                {exp.link && (
-                  <a
-                    href={exp.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan-700"
-                  >
-                    View Link <ExternalLink size={15} />
-                  </a>
-                )}
-
-                {exp.links && exp.links.length > 0 && (
-                  <div className="mt-5 flex flex-wrap gap-3">
-                    {exp.links.map((item) => (
-                      <a
-                        key={item.url}
-                        href={item.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-700"
-                      >
-                        {item.label} <ExternalLink size={15} />
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
+              </details>
             ))}
           </div>
+        ) : (
+          <div className="empty-results">
+            <p>No papers match your search.</p>
+            <button type="button" className="button button-outline" onClick={() => {
+              setSearch("");
+              searchInput.current?.focus();
+            }}>Clear search</button>
+          </div>
+        )}
 
-          <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-xl shadow-slate-900/5">
-            <div className="mb-5 flex items-center gap-3">
-              <Award className="text-cyan-700" size={26} />
-              <h3 className="text-xl font-bold text-slate-950">Certifications</h3>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {certifications.map((cert) => (
-                <span key={cert} className="rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700">{cert}</span>
+        {terms.length === 0 && (
+          <div className="section-more">
+            <button type="button" className="button button-outline" aria-controls="publication-results" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
+              {showAll ? "Show fewer papers" : "See all " + publications.length + " papers"}
+              {showAll ? <ArrowUp aria-hidden="true" size={16} /> : <ArrowDown aria-hidden="true" size={16} />}
+            </button>
+          </div>
+        )}
+
+        <aside className="research-note">
+          <p className="category-label">Ongoing research</p>
+          <h3>FusionBreak: Selectively Attacking Multimodal Fusion While Preserving Unimodal Decisions</h3>
+          <p>Under review at ICLR 2027</p>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+function ExperienceSection() {
+  return (
+    <section id="experience" className="section experience-section" tabIndex={-1} aria-labelledby="experience-heading">
+      <div className="shell">
+        <SectionHeading id="experience-heading" title="Experience" />
+        <div className="experience-grid">
+          <div className="timeline">
+            {experiences.map((experience, index) => (
+              <details key={experience.role + experience.org} className="experience-entry" open={index === 0}>
+                <summary>
+                  <span>
+                    <span className="role-title">{experience.role}</span>
+                    <span className="role-org">{experience.org}</span>
+                  </span>
+                  <span className="role-meta">
+                    <span className="role-date">{experience.date}</span>
+                    <ChevronDown className="chevron" size={18} aria-hidden="true" />
+                  </span>
+                </summary>
+                <div className="experience-detail">
+                  {experience.location && <p className="role-location">{experience.location}</p>}
+                  <ul className="bullet-list">
+                    {experience.points.map((point) => <li key={point}>{point}</li>)}
+                  </ul>
+                  {experience.links && (
+                    <div className="actions role-links">
+                      {experience.links.map(({ label, url }) => <ExternalLink key={url} href={url}>{label}</ExternalLink>)}
+                    </div>
+                  )}
+                </div>
+              </details>
+            ))}
+          </div>
+          <aside className="credentials" aria-label="Education and credentials">
+            <div className="education">
+              <h3><GraduationCap size={21} aria-hidden="true" /> Education & lab</h3>
+              {education.map((item) => (
+                <div className="education-item" key={item.name}>
+                  <img src={item.logo} alt="" width="44" height="44" loading="lazy" />
+                  <div>
+                    <h4>{item.name}</h4>
+                    <p className="education-date">{item.date}</p>
+                    <p>{item.detail}</p>
+                  </div>
+                </div>
               ))}
             </div>
-            <p className="mt-4 text-sm text-slate-500">{pendingCertification}</p>
-
-            <div className="mt-8">
-              <div className="mb-5 flex items-center gap-3">
-                <Award className="text-cyan-700" size={26} />
-                <h3 className="text-xl font-bold text-slate-950">Honors & Awards</h3>
-              </div>
-
-              {honorsAwards.map((award) => (
-                <div
-                  key={award.title}
-                  className="rounded-2xl border border-cyan-100 bg-cyan-50/70 p-5"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <h4 className="font-bold text-slate-950">{award.title}</h4>
-
-                      <p className="mt-1 text-sm font-medium text-cyan-700">
-                        {award.issuer} · {award.date}
-                      </p>
-                    </div>
-                  </div>
-
-                  <p className="mt-3 text-sm leading-6 text-slate-600">
-                    {award.description}
-                  </p>
-
-                  <a
-                    href={award.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-cyan-700 transition hover:text-cyan-900 hover:underline"
-                  >
-                    View scholarship letter
-                    <ExternalLink size={16} />
-                  </a>
+            {honorsAwards.map((award) => (
+              <details className="credential-details" key={award.title}>
+                <summary>Honors & awards <ChevronDown className="chevron" size={18} aria-hidden="true" /></summary>
+                <div>
+                  <h4>{award.title}</h4>
+                  <p className="education-date">{award.issuer} · {award.date}</p>
+                  <p>{award.description}</p>
+                  <ExternalLink href={award.link}>View scholarship letter</ExternalLink>
                 </div>
-              ))}
+              </details>
+            ))}
+            <details className="credential-details">
+              <summary>Certifications <ChevronDown className="chevron" size={18} aria-hidden="true" /></summary>
+              <ul className="tags">{certifications.map((item) => <li key={item}>{item}</li>)}</ul>
+            </details>
+          </aside>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AboutSection() {
+  return (
+    <section id="about" className="section about-section" tabIndex={-1} aria-labelledby="about-heading">
+      <div className="shell">
+        <SectionHeading id="about-heading" title="About me">
+          <p>I’m a graduate researcher and team lead at the University of New Brunswick. My work spans adversarial machine learning, applied AI, software development, and university teaching.</p>
+        </SectionHeading>
+        <div id="skills" className="skills-grid">
+          {skills.map(({ title, icon: Icon, items }) => (
+            <article className="skill-group" key={title}>
+              <Icon size={23} aria-hidden="true" />
+              <h3>{title}</h3>
+              <ul className="tags">{items.map((item) => <li key={item}>{item}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+        <article id="educator" className="course">
+          <div className="course-icon"><BookOpen aria-hidden="true" size={35} /></div>
+          <div>
+            <p className="category-label">Persian-language course</p>
+            <h3>{educatorCourse.title}</h3>
+            <p>{educatorCourse.description}</p>
+            <div className="actions">
+              <ExternalLink href={educatorCourse.youtube}>Watch playlist</ExternalLink>
+              <ExternalLink href={educatorCourse.github}>Course materials</ExternalLink>
             </div>
-
-            <div className="mt-8 rounded-2xl bg-gradient-to-br from-cyan-50 to-slate-50 p-5">
-              <h4 className="font-bold text-slate-950">Education</h4>
-
-              <div className="mt-5 space-y-5">
-                <div className="flex gap-4 rounded-2xl bg-white/70 p-4">
-                  <img
-                    src="/logos/tsai-lab.png"
-                    alt="Trustworthy and Secure AI Lab logo"
-                    className="h-14 w-20 rounded-lg bg-white object-contain p-2"
-                  />
-
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-semibold text-slate-950">
-                        Trustworthy and Secure AI (TSAI) Lab
-                      </p>
-                      <span className="rounded-full bg-cyan-100 px-3 py-1 text-xs font-medium text-cyan-700">
-                        Oct 2025 - Present
-                      </span>
-                    </div>
-
-                    <p className="mt-1 text-sm leading-6 text-slate-600">
-                      Team Lead and LinkedIn page manager for lab communication,
-                      educational content, and graduate student coordination.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4 rounded-2xl bg-white/70 p-4">
-                  <img
-                    src="/logos/unb-logo.jpg"
-                    alt="University of New Brunswick logo"
-                    className="h-14 w-20 rounded-lg bg-white object-contain p-2"
-                  />
-
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-semibold text-slate-950">
-                        University of New Brunswick (UNB)
-                      </p>
-                      <span className="rounded-full bg-cyan-100 px-3 py-1 text-xs font-medium text-cyan-700">
-                        Sep 2024 - Aug 2026
-                      </span>
-                    </div>
-
-                    <p className="mt-1 text-sm leading-6 text-slate-600">
-                      MSc Candidate in Computer Science. Focused on machine learning systems,
-                      adversarial robustness, and software implementation.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4 rounded-2xl bg-white/70 p-4">
-                  <img
-                    src="/logos/iut-logo.png"
-                    alt="Isfahan University of Technology logo"
-                    className="h-14 w-20 rounded-lg bg-white object-contain p-2"
-                  />
-
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-semibold text-slate-950">
-                        Isfahan University of Technology (IUT)
-                      </p>
-                      <span className="rounded-full bg-cyan-100 px-3 py-1 text-xs font-medium text-cyan-700">
-                        Sep 2019 - Feb 2024
-                      </span>
-                    </div>
-
-                    <p className="mt-1 text-sm leading-6 text-slate-600">
-                      BSc in Computer Engineering, with a minor in Intelligent Systems.
-                    </p>
-                  </div>
-
-                </div>
-              </div>
-            </div>
+            <details className="course-details">
+              <summary>Course topics <ChevronDown className="chevron" size={16} aria-hidden="true" /></summary>
+              <ul className="bullet-list">{educatorCourse.details.map((item) => <li key={item}>{item}</li>)}</ul>
+              <p>An English version is planned.</p>
+            </details>
           </div>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+function ContactSection() {
+  const [copyStatus, setCopyStatus] = useState("");
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopyStatus("Email copied.");
+    } catch {
+      setCopyStatus("You can select and copy the email address above.");
+    }
+  }
+
+  return (
+    <section id="contact" className="contact-section" tabIndex={-1} aria-labelledby="contact-heading">
+      <div className="shell contact-inner">
+        <div>
+          <h2 id="contact-heading">Let’s talk.</h2>
+          <p>I’m open to full-time roles in machine learning, applied AI, cybersecurity, and software development, and to relocation across Canada.</p>
         </div>
-      </section>
-
-      <section id="educator" className="bg-slate-50 px-5 py-20">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeader
-            eyebrow="Voluntary Educator"
-            title="Making AI Security more accessible"
-            description="A Persian technical course designed to help learners understand AI Security and Adversarial Machine Learning from the foundations."
-          />
-
-          <div className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-xl shadow-slate-900/5">
-            <div className="grid gap-0 lg:grid-cols-[0.9fr_1.1fr]">
-              <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-900 p-8 text-white md:p-10">
-                <div className="mb-6 inline-flex rounded-2xl bg-white/10 p-4 text-cyan-200">
-                  <BookOpen size={34} />
-                </div>
-
-                <p className="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-200">
-                  AI Security Course
-                </p>
-
-                <h3 className="mt-4 text-3xl font-black leading-tight">
-                  {educatorCourse.title}
-                </h3>
-
-                <p className="mt-4 text-lg text-cyan-100">
-                  {educatorCourse.subtitle}
-                </p>
-
-                <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <p className="text-xs uppercase tracking-widest text-slate-300">
-                      Language
-                    </p>
-                    <p className="mt-2 text-lg font-semibold">Persian</p>
-                  </div>
-
-                  <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <p className="text-xs uppercase tracking-widest text-slate-300">
-                      English Version
-                    </p>
-                    <p className="mt-2 text-lg font-semibold">Planned</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-8 md:p-10">
-                <p className="text-lg leading-8 text-slate-600">
-                  {educatorCourse.description}
-                </p>
-
-                <ul className="mt-6 space-y-3 text-slate-600">
-                  {educatorCourse.details.map((item) => (
-                    <li key={item} className="flex gap-3 leading-7">
-                      <span className="mt-3 h-1.5 w-1.5 rounded-full bg-cyan-500" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <LinkButton href={educatorCourse.youtube}>
-                    <FaYoutube size={16} /> Watch Playlist
-                  </LinkButton>
-
-                  <LinkButton href={educatorCourse.github} variant="secondary">
-                    <ExternalLink size={16} /> Course Materials
-                  </LinkButton>
-                </div>
-              </div>
-            </div>
+        <div className="contact-methods">
+          <a className="contact-email" href={"mailto:" + profile.email}><Mail size={19} aria-hidden="true" /> {profile.email}</a>
+          <div className="actions">
+            <button className="button button-light" type="button" onClick={copyEmail}><Copy size={16} aria-hidden="true" /> Copy email</button>
+            <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
           </div>
+          <p className="copy-status" role="status">{copyStatus}</p>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <section id="contact" className="px-5 pb-20">
-        <div className="mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-slate-950 p-8 text-white shadow-2xl shadow-slate-900/20 md:p-12">
-          <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-            <div>
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-300">Contact</p>
-              <h2 className="text-3xl font-black md:text-4xl">Looking for someone who learns fast, builds seriously, and cares about the work?</h2>
-              <p className="mt-4 max-w-2xl leading-7 text-slate-300">
-                I am available for full-time machine learning engineering, software development, cybersecurity, and applied AI roles, and open to relocation across Canada. I bring research experience and hands-on product development.
-              </p>
-              <p className="mt-4 text-slate-300">
-                Email: {profile.email}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 md:justify-end">
-              <button
-                type="button"
-                onClick={() => {
-                  navigator.clipboard
-                    .writeText(profile.email)
-                    .then(() => {
-                      setToastMessage(`Email copied: ${profile.email}`);
-                      setTimeout(() => setToastMessage(""), 2500);
-                    })
-                    .catch(() => {
-                      setToastMessage(`Please copy manually: ${profile.email}`);
-                      setTimeout(() => setToastMessage(""), 3500);
-                    });
-                }}
-                className="group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg transition-all duration-200 hover:-translate-y-1 hover:bg-cyan-100 hover:shadow-2xl hover:shadow-cyan-400/30 active:translate-y-0"
-              >
-                Copy Email <Mail size={16} className="transition-transform duration-200 group-hover:scale-110" />
-              </button>
-              <LinkButton href={profile.linkedin} variant="secondary">LinkedIn <ExternalLink size={16} /></LinkButton>
-              <LinkButton href={profile.github} variant="secondary">GitHub <ExternalLink size={16} /></LinkButton>
-            </div>
+export default function App() {
+  return (
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <div id="top">
+        <SiteHeader />
+        <main id="main" tabIndex={-1}>
+          <Hero />
+          <ProjectsSection />
+          <PublicationsSection />
+          <ExperienceSection />
+          <AboutSection />
+          <ContactSection />
+        </main>
+        <footer className="shell site-footer">
+          <a href="#top" className="wordmark"><span className="monogram" aria-hidden="true">AV</span> Arash Vashagh</a>
+          <div className="footer-links">
+            <ExternalLink href={profile.github}>GitHub</ExternalLink>
+            <ExternalLink href={profile.orcid}>ORCID</ExternalLink>
+            <a href="#top" className="text-link">Back to top <ArrowUp aria-hidden="true" size={15} /></a>
           </div>
-        </div>
-      </section>
-
-      {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 rounded-2xl bg-white px-5 py-4 text-sm font-semibold text-slate-950 shadow-2xl shadow-slate-900/20 border border-slate-100">
-          {toastMessage}
-        </div>
-      )}
-    </main>
+        </footer>
+      </div>
+    </>
   );
 }

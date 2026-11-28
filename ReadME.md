@@ -11,13 +11,21 @@ Main sections:
 - **About**: brief profile and professional positioning
 - **Skills**: machine learning, AI security, software development, cloud, signal processing, biomedical research, and technical tools
 - **Projects**: applied AI, adversarial machine learning, agentic AI, medical AI, reinforcement learning security, and software projects
-- **Publications**: adversarial machine learning surveys and IEEE healthcare AI publications
+- **Publications**: AI security and Persian NLP preprints, an accepted IEEE SSCI paper, and IEEE healthcare AI papers
 - **Experience**: Ondiway CTO, UNB research and teaching, lab leadership, conference reviewing, and education work
 - **Honors & Awards**: competitive graduate scholarship and related recognition
 - **Educator**: Persian AI Security and Adversarial Machine Learning course
 - **Contact**: email, LinkedIn, GitHub, Google Scholar, and resume access
 
 ## Featured Projects
+
+### Ondiway
+
+A local commerce and food delivery platform independently designed and built with Django, PostgreSQL, JavaScript, and REST APIs. [Public preview](https://ondiway.com/).
+
+### Learning to Verify
+
+A separate verifier for detecting adversarial inputs to a fixed classifier, evaluated for detection performance and clean-image accuracy. [arXiv preprint](https://arxiv.org/abs/2611.25271) · [GitHub](https://github.com/arashVsh/learning-to-verify-ssci-2027).
 
 ### ProblemPatch
 
@@ -26,6 +34,10 @@ A full-stack campus issue reporting platform with an interactive map, status upd
 ### CalmChat
 
 An AI-assisted conversation prototype with web and desktop clients, a Java messaging backend, and optional NLP-based respectful rewrite suggestions. [Live app](https://calmchat.info/) · [GitHub](https://github.com/arashVsh/CalmChat).
+
+### JobPilot AI
+
+A Streamlit prototype for finding public job postings, comparing them with a résumé, and tracking applications. [GitHub](https://github.com/arashVsh/jobpilot_ai_mvp).
 
 ### PaperWise AI
 
@@ -61,13 +73,17 @@ An ECG classification project using Poincaré recurrence plots, GAN-based data a
 
 The portfolio currently includes the following published and preprint research:
 
+- **Gender-Based Violence and Artificial Intelligence: An Interdisciplinary Survey with a Focus on Iran and Persian NLP** — [Preprints.org, November 2026](https://www.preprints.org/manuscript/202611.2643)
+
+- **Learning to Verify: Signature-Guided Training for Adaptive Adversarial Detection** — [arXiv preprint, November 2026](https://arxiv.org/abs/2611.25271), accepted at IEEE SSCI 2027
+
 - **Evaluating Security Claims in LLM Systems: A Survey of Adversarial Attacks and Defenses** — Preprints.org, 2026
 
 - **Detecting Adversarial Images through Response Profiles of Vision-Language Models** — arXiv, 2026
 
 - **GraphRectify: Graph-Based Transfer of Adversarial Example Detectors Across Neural Networks** — arXiv, 2026
 
-- **ChronosAttack: Adversarial Tool Scheduling Attacks on LLM Agents** — Research Square, 2026
+- **ChronosAttack: Adversarial Tool Scheduling Attacks on LLM Agents** — [arXiv preprint, 2026](https://arxiv.org/abs/2609.27857) · [Co-authored Research Square revision, October 2026](https://doi.org/10.21203/rs.3.rs-10854515/v2)
 
 - **CohortHijack: Robustness of Single-Cell Annotation to Companion Cell Removal** — arXiv, 2026
 
@@ -85,7 +101,7 @@ The portfolio currently includes the following published and preprint research:
 - **Atrial Fibrillation Detection Using Deep Learning with GAN-Based Data Augmentation**  
   IEEE ICEE, 2023
 
-The site also presents ongoing work on multimodal fusion attacks and adaptive adversarial example verification.
+The site also presents ongoing work on multimodal fusion robustness.
 
 ## Honors and Awards
 
