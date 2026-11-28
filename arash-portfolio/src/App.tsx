@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import {
   ArrowDown, ArrowDownToLine, ArrowRight, ArrowUp, ArrowUpRight, BookOpen,
-  BrainCircuit, ChevronDown, Cloud, Code2, Copy, GraduationCap, HeartPulse,
+  BrainCircuit, ChevronDown, Cloud, Code2, Copy, GraduationCap,
   Mail, MapPin, Menu, Search, ShieldCheck, X,
 } from "lucide-react";
 
@@ -26,8 +26,7 @@ type Project = {
   paper?: string;
   live?: string;
   category: ProjectCategory;
-  image?: { src: string; alt: string; width: number; height: number };
-  icon?: IconType;
+  image: { src: string; alt: string };
 };
 
 type Publication = {
@@ -152,7 +151,7 @@ const projects: Project[] = [
     tech: ["Django", "PostgreSQL", "JavaScript", "REST APIs"],
     live: ondiwayUrl,
     category: "Software",
-    image: { src: "/projects/ondiway.webp", alt: "Ondiway’s public preview, with links for customers and merchants.", width: 1000, height: 660 },
+    image: { src: "/projects/ondiway-cover.webp", alt: "The Ondiway logo surrounded by icons for local shops, food, and delivery." },
   },
   {
     title: "Learning to Verify",
@@ -166,6 +165,7 @@ const projects: Project[] = [
     github: "https://github.com/arashVsh/learning-to-verify-ssci-2027",
     paper: learningToVerifyPaper,
     category: "AI security",
+    image: { src: "/projects/learning-to-verify.webp", alt: "Two glass lenses examining the same beam of light." },
   },
   {
     title: "ProblemPatch",
@@ -178,7 +178,7 @@ const projects: Project[] = [
     tech: ["Full-Stack Development", "User Interface Design", "Database Management"],
     live: "https://problempatch.com/",
     category: "Software",
-    image: { src: "/projects/problempatch.webp", alt: "ProblemPatch’s landing page showing a campus door that won’t open.", width: 1000, height: 660 },
+    image: { src: "/projects/problempatch-cover.webp", alt: "A visitor standing outside a malfunctioning campus door." },
   },
   {
     title: "PromptShield",
@@ -190,6 +190,7 @@ const projects: Project[] = [
     tech: ["Python", "PyTorch", "OpenCLIP", "Vision-Language Models", "Anomaly Detection"],
     github: "https://github.com/arashVsh/Adversarial_VLM",
     category: "AI security",
+    image: { src: "/projects/promptshield.webp", alt: "A mountain image beside translucent panes and a constellation of response points." },
   },
   {
     title: "PaperWise AI",
@@ -203,7 +204,7 @@ const projects: Project[] = [
     github: "https://github.com/arashVsh/research-paper-ragops",
     live: "https://paperwise-ai.streamlit.app/",
     category: "Software",
-    icon: BookOpen,
+    image: { src: "/projects/paperwise.webp", alt: "A magnifying glass and a blue bookmark on a stack of paper." },
   },
   {
     title: "ChronosAttack",
@@ -224,6 +225,7 @@ const projects: Project[] = [
     github: "https://github.com/arashVsh/ChronosAttack",
     paper: chronosAttackPaper,
     category: "AI security",
+    image: { src: "/projects/chronosattack.webp", alt: "Three glass markers on a track next to a clock." },
   },
   {
     title: "CohortHijack",
@@ -245,6 +247,7 @@ const projects: Project[] = [
     github: "https://github.com/arashVsh/CohortHijack",
     paper: "https://arxiv.org/abs/2608.05900",
     category: "Healthcare & research",
+    image: { src: "/projects/cohorthijack.webp", alt: "A highlighted cell within a small cluster of translucent cells." },
   },
   {
     title: "ConformalShift",
@@ -265,6 +268,7 @@ const projects: Project[] = [
     github: "https://github.com/arashVsh/ConformalShift-adversarial-ecg",
     paper: "https://arxiv.org/abs/2608.03628",
     category: "Healthcare & research",
+    image: { src: "/projects/conformalshift.webp", alt: "A stylized ECG waveform above two offset sheets of glass." },
   },
   {
     title: "My Sister's Portfolio",
@@ -286,6 +290,7 @@ const projects: Project[] = [
     github: "https://github.com/arashVsh/my-sister-portfolio",
     live: "https://my-sister-portfolio.vercel.app/",
     category: "Software",
+    image: { src: "/projects/sister-portfolio.webp", alt: "A colorful painted portrait from the portfolio’s art gallery." },
   },
   {
     title: "EvasionRL",
@@ -308,6 +313,7 @@ const projects: Project[] = [
     github: "https://github.com/arashVsh/EvasionRL",
     live: "https://arashvsh-evasionrl-app-najahp.streamlit.app/",
     category: "AI security",
+    image: { src: "/projects/evasionrl.webp", alt: "A small cart on a U-shaped track with two paths tracing the slope." },
   },
   {
     title: "AttackBench",
@@ -318,6 +324,7 @@ const projects: Project[] = [
     tech: ["Java", "JavaFX", "Python", "PyTorch", "FastAPI"],
     github: "https://github.com/arashVsh/AttackBench---Scripts",
     category: "AI security",
+    image: { src: "/projects/attackbench.webp", alt: "Three sample tiles from AttackBench showing a handwritten digit and its comparison images." },
   },
   {
     title: "PhishGuard",
@@ -328,6 +335,7 @@ const projects: Project[] = [
     tech: ["Kotlin", "Python", "Flask", "Scikit-learn", "Retrofit"],
     github: "https://github.com/arashVsh/PhishGuard",
     category: "AI security",
+    image: { src: "/projects/phishguard.webp", alt: "A phone displaying a blue shield and a chain-link symbol." },
   },
   {
     title: "Enhanced Atrial Fibrillation Detection with Diffusion Models",
@@ -347,6 +355,7 @@ const projects: Project[] = [
     github: "https://github.com/arashVsh/Atrial_Fibrillation_Detection_Using_Diffusion_Models",
     paper: "https://ieeexplore.ieee.org/abstract/document/10326310",
     category: "Healthcare & research",
+    image: { src: "/projects/af-diffusion.webp", alt: "A stylized heartbeat surrounded by a swirl of blue particles." },
   },
   {
     title: "Atrial Fibrillation Detection with GAN-Based Data Augmentation",
@@ -366,6 +375,7 @@ const projects: Project[] = [
     github: "https://github.com/arashVsh/Atrial_Fibrillation_Detection_Using_GAN_Based_Augmentation",
     paper: "https://ieeexplore.ieee.org/abstract/document/10334666",
     category: "Healthcare & research",
+    image: { src: "/projects/af-gan.webp", alt: "A cropped Poincaré recurrence plot from the project." },
   },
 ];
 
@@ -661,11 +671,6 @@ const navItems = [
 ];
 
 const projectFilters = ["All work", "Software", "AI security", "Healthcare & research"] as const;
-const projectIcons: Record<ProjectCategory, IconType> = {
-  Software: Code2,
-  "AI security": ShieldCheck,
-  "Healthcare & research": HeartPulse,
-};
 const featuredProjectCount = 6;
 const featuredPublicationCount = 5;
 
@@ -798,25 +803,6 @@ function Hero() {
   );
 }
 
-function ProjectArtwork({ project }: { project: Project }) {
-  if (project.image) {
-    return <img className="project-image" {...project.image} loading="lazy" />;
-  }
-
-  if (project.title === "Learning to Verify") {
-    return (
-      <div className="project-art verifier-art">
-        <span className="verifier-node"><BrainCircuit size={24} aria-hidden="true" /> Classifier</span>
-        <ArrowRight size={20} aria-hidden="true" />
-        <span className="verifier-node"><ShieldCheck size={24} aria-hidden="true" /> Verifier</span>
-      </div>
-    );
-  }
-
-  const Icon = project.icon ?? projectIcons[project.category];
-  return <div className="project-art category-art" data-category={project.category} aria-hidden="true"><Icon size={35} /></div>;
-}
-
 function ProjectsSection() {
   const [filter, setFilter] = useState<(typeof projectFilters)[number]>("All work");
   const [showAll, setShowAll] = useState(false);
@@ -851,7 +837,9 @@ function ProjectsSection() {
         <div className="project-grid" id="project-results">
           {visible.map((project) => (
             <article className="project-card" key={project.title}>
-              <div className="project-visual"><ProjectArtwork project={project} /></div>
+              <div className="project-visual">
+                <img className="project-image" {...project.image} width="960" height="480" loading="lazy" decoding="async" />
+              </div>
               <div className="project-content">
                 <p className="category-label">{project.category}</p>
                 <h3>{project.title}</h3>

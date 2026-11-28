@@ -403,38 +403,7 @@ input { min-width: 0; }
 }
 
 .project-visual { aspect-ratio: 2 / 1; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--blue-wash); }
-.project-image { display: block; width: 101.7%; max-width: none; height: 100%; object-fit: cover; object-position: center top; }
-.project-art { display: flex; width: 100%; height: 100%; justify-content: center; align-items: center; }
-.category-art {
-  color: #2b558d;
-  background: radial-gradient(circle at center, #f1f6ff 27%, transparent 27.5%),
-    repeating-radial-gradient(circle at center, transparent 0 21px, rgb(54 101 164 / 12%) 22px, transparent 23px 26px),
-    #e2edfc;
-}
-
-.category-art[data-category="AI security"] { background-color: #dbe8ff; }
-.category-art[data-category="Healthcare & research"] { color: #4a568c; background-color: #e7ebfa; }
-
-.verifier-art {
-  gap: clamp(.35rem, 1vw, .8rem);
-  background-color: #234d90;
-  background-image: radial-gradient(rgb(213 230 255 / 27%) 1px, transparent 1px);
-  background-size: 13px 13px;
-  color: #e3eeff;
-}
-
-.verifier-node {
-  display: grid;
-  min-width: 4.5rem;
-  justify-items: center;
-  gap: .38rem;
-  border: 1px solid #7698ca;
-  border-radius: .55rem;
-  padding: .72rem .45rem;
-  background: #1a3c73;
-  font-size: .72rem;
-  font-weight: 600;
-}
+.project-image { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 .project-content { display: flex; flex: 1; flex-direction: column; padding: clamp(1rem, 2.05vw, 1.5rem); }
 .project-content h3 {
@@ -651,7 +620,6 @@ p.education-date { color: var(--blue); font-size: .74rem; font-weight: 650; }
   .hero-facts a svg { width: .72rem; }
   .project-grid { grid-template-columns: minmax(0, 1fr); }
   .skills-grid { grid-template-columns: minmax(0, 1fr); }
-  .project-visual { aspect-ratio: 2.2 / 1; }
   .paper summary { grid-template-columns: minmax(0, 1fr) 1.25rem; gap: .5rem; padding-inline: .15rem; }
   .paper-icon { display: none; }
   .paper-body { padding-inline: .15rem 1.4rem; }
