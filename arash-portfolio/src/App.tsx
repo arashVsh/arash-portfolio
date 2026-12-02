@@ -888,7 +888,7 @@ function ProjectsSection() {
             <div className="social-science-visual">
               <img
                 src="/projects/social-science-gbv.jpg"
-                alt="AI-generated illustration of two women having a supportive conversation in a sunlit reading room."
+                alt="AI-generated image of three women standing together with a sign that reads ‘End gender-based violence.’"
                 width="1200"
                 height="800"
                 loading="lazy"
