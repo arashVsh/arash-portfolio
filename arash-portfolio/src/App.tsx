@@ -60,7 +60,7 @@ const profile = {
   googleScholar: "https://scholar.google.com/citations?user=yOVk_hcAAAAJ&hl=en",
   orcid: "https://orcid.org/0009-0001-4006-6683",
   openingLine: "A stuck campus door. A suspicious link. Dinner from a local restaurant.",
-  shortBio: "I’ve built tools for all three, including the delivery platform I designed as Ondiway’s CTO.",
+  shortBio: "I’ve built tools for all three, including a local delivery platform I designed as a startup CTO.",
 };
 
 const ondiwayUrl = "https://ondiway.com/";
