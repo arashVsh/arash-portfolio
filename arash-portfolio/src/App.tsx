@@ -672,7 +672,10 @@ const navItems = [
   { id: "about", label: "About" },
 ];
 
-const projectFilters = ["All work", "Software", "AI security", "Healthcare & research"] as const;
+const projectFilters = ["All work", "Software", "AI security", "Healthcare & research", "Social sites"] as const;
+type WorkFilter = (typeof projectFilters)[number];
+
+const socialSitesHash = "#social-science";
 const featuredProjectCount = 6;
 const featuredPublicationCount = 5;
 
@@ -817,18 +820,69 @@ function Hero() {
   );
 }
 
+function SocialSitesPublication() {
+  return (
+    <article id="social-science" className="social-science-feature" aria-labelledby="social-publication-title">
+      <figure className="social-science-visual">
+        <img
+          src="/projects/dua-khalil-aswad.jpg"
+          alt="Du’a Khalil Aswad holding a bouquet of flowers."
+          width="329"
+          height="420"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          <ExternalLink href="https://www.amnesty.org.uk/knowledge-hub/all-resources/iraq-honour-killinga-teenage-girl-condemned-abhorrent/">Du’a Khalil Aswad</ExternalLink>
+          <span>c. 1989–2007</span>
+        </figcaption>
+      </figure>
+      <div className="social-science-copy">
+        <p className="category-label">{gbvPublication.venue}</p>
+        <h3 id="social-publication-title">{gbvPublication.title}</h3>
+        <p className="social-science-description">{gbvPublication.description}</p>
+        <ExternalLink href={gbvPublication.link} className="button button-outline">Read the preprint</ExternalLink>
+      </div>
+    </article>
+  );
+}
+
 function ProjectsSection() {
-  const [filter, setFilter] = useState<(typeof projectFilters)[number]>("All work");
+  const [filter, setFilter] = useState<WorkFilter>(() => window.location.hash === socialSitesHash ? "Social sites" : "All work");
   const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState<Project | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const showSocialSites = filter === "Social sites";
 
   const matching = filter === "All work" ? projects : projects.filter((project) => project.category === filter);
   const visible = showAll ? matching : matching.slice(0, featuredProjectCount);
 
   useEffect(() => {
+    function openSocialSitesFromLink() {
+      if (window.location.hash !== socialSitesHash) return;
+      setFilter("Social sites");
+      setShowAll(false);
+      document.getElementById("projects")?.scrollIntoView();
+    }
+
+    openSocialSitesFromLink();
+    window.addEventListener("hashchange", openSocialSitesFromLink);
+    return () => window.removeEventListener("hashchange", openSocialSitesFromLink);
+  }, []);
+
+  useEffect(() => {
     if (selected && !dialog.current?.open) dialog.current?.showModal();
   }, [selected]);
+
+  function selectFilter(item: WorkFilter) {
+    setFilter(item);
+    setShowAll(false);
+    if (item === "Social sites") {
+      window.history.replaceState(window.history.state, "", socialSitesHash);
+    } else if (window.location.hash === socialSitesHash) {
+      window.history.replaceState(window.history.state, "", "#projects");
+    }
+  }
 
   return (
     <section id="projects" className="section work-section" tabIndex={-1} aria-labelledby="work-heading">
@@ -837,40 +891,43 @@ function ProjectsSection() {
           <p>Software I’ve shipped and research I’ve conducted.</p>
         </SectionHeading>
         <div className="filter-bar">
-          <div className="filters" role="group" aria-label="Filter projects">
+          <div className="filters" role="group" aria-label="Filter selected work">
             {projectFilters.map((item) => (
-              <button type="button" key={item} aria-pressed={item === filter} onClick={() => {
-                setFilter(item);
-                setShowAll(false);
-              }}>{item}</button>
+              <button type="button" key={item} aria-pressed={item === filter} aria-controls="project-results" onClick={() => selectFilter(item)}>{item}</button>
             ))}
           </div>
-          <p className="result-count" aria-live="polite">Showing {visible.length} of {matching.length} projects</p>
+          <p className="result-count" aria-live="polite">
+            {showSocialSites ? "Showing 1 publication" : `Showing ${visible.length} of ${matching.length} projects`}
+          </p>
         </div>
 
-        <div className="project-grid" id="project-results">
-          {visible.map((project) => (
-            <article className="project-card" data-category={project.category} key={project.title}>
-              <div className="project-visual">
-                <img className="project-image" {...project.image} width="960" height="480" loading="lazy" decoding="async" />
-              </div>
-              <div className="project-content">
-                <p className="category-label">{project.category}</p>
-                <h3>{project.title}</h3>
-                <p className="project-subtitle">{project.subtitle}</p>
-                <p className="project-description">{project.description}</p>
-                <button
-                  className="project-details"
-                  type="button"
-                  aria-label={"View project details for " + project.title}
-                  aria-haspopup="dialog"
-                  onClick={() => setSelected(project)}
-                >
-                  View project <span><ArrowUpRight aria-hidden="true" size={18} /></span>
-                </button>
-              </div>
-            </article>
-          ))}
+        <div id="project-results">
+          {showSocialSites ? <SocialSitesPublication /> : (
+            <div className="project-grid">
+              {visible.map((project) => (
+                <article className="project-card" data-category={project.category} key={project.title}>
+                  <div className="project-visual">
+                    <img className="project-image" {...project.image} width="960" height="480" loading="lazy" decoding="async" />
+                  </div>
+                  <div className="project-content">
+                    <p className="category-label">{project.category}</p>
+                    <h3>{project.title}</h3>
+                    <p className="project-subtitle">{project.subtitle}</p>
+                    <p className="project-description">{project.description}</p>
+                    <button
+                      className="project-details"
+                      type="button"
+                      aria-label={"View project details for " + project.title}
+                      aria-haspopup="dialog"
+                      onClick={() => setSelected(project)}
+                    >
+                      View project <span><ArrowUpRight aria-hidden="true" size={18} /></span>
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
 
         {matching.length > featuredProjectCount && (
@@ -882,31 +939,6 @@ function ProjectsSection() {
           </div>
         )}
 
-        <section id="social-science" className="social-science" aria-labelledby="social-science-heading" tabIndex={-1}>
-          <h3 id="social-science-heading">Social science</h3>
-          <article className="social-science-feature">
-            <figure className="social-science-visual">
-              <img
-                src="/projects/dua-khalil-aswad.jpg"
-                alt="Du’a Khalil Aswad holding a bouquet of flowers."
-                width="329"
-                height="420"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>
-                <ExternalLink href="https://www.amnesty.org.uk/knowledge-hub/all-resources/iraq-honour-killinga-teenage-girl-condemned-abhorrent/">Du’a Khalil Aswad</ExternalLink>
-                <span>c. 1989–2007</span>
-              </figcaption>
-            </figure>
-            <div className="social-science-copy">
-              <p className="category-label">{gbvPublication.venue}</p>
-              <h4>{gbvPublication.title}</h4>
-              <p className="social-science-description">{gbvPublication.description}</p>
-              <ExternalLink href={gbvPublication.link} className="button button-outline">Read the preprint</ExternalLink>
-            </div>
-          </article>
-        </section>
       </div>
 
       <dialog
