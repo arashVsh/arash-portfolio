@@ -381,14 +381,16 @@ const projects: Project[] = [
 
 
 
+const gbvPublication: Publication = {
+  title: "Gender-Based Violence and Artificial Intelligence: An Interdisciplinary Survey with a Focus on Iran and Persian NLP",
+  venue: "Preprints.org preprint · November 2026",
+  description:
+    "Examines how gender-based violence in Iran is reported, documented, and represented in Persian-language datasets. Proposes ways to preserve context and uncertainty when evaluating NLP systems.",
+  link: "https://www.preprints.org/manuscript/202611.2643",
+};
+
 const publications: Publication[] = [
-  {
-    title: "Gender-Based Violence and Artificial Intelligence: An Interdisciplinary Survey with a Focus on Iran and Persian NLP",
-    venue: "Preprints.org preprint · November 2026",
-    description:
-      "Examines how gender-based violence in Iran is reported, documented, and represented in Persian-language datasets. Proposes ways to preserve context and uncertainty when evaluating NLP systems.",
-    link: "https://www.preprints.org/manuscript/202611.2643",
-  },
+  gbvPublication,
   {
     title: learningToVerifyTitle,
     venue: "Accepted at IEEE SSCI 2027 · arXiv preprint, November 2026",
@@ -832,7 +834,7 @@ function ProjectsSection() {
     <section id="projects" className="section work-section" tabIndex={-1} aria-labelledby="work-heading">
       <div className="shell">
         <SectionHeading id="work-heading" title="Selected work">
-          <p>Software I’ve shipped and research prototypes I’ve built.</p>
+          <p>Software I’ve shipped and research I’ve conducted.</p>
         </SectionHeading>
         <div className="filter-bar">
           <div className="filters" role="group" aria-label="Filter projects">
@@ -879,6 +881,28 @@ function ProjectsSection() {
             </button>
           </div>
         )}
+
+        <section id="social-science" className="social-science" aria-labelledby="social-science-heading" tabIndex={-1}>
+          <h3 id="social-science-heading">Social science</h3>
+          <article className="social-science-feature">
+            <div className="social-science-visual">
+              <img
+                src="/projects/social-science-gbv.jpg"
+                alt="AI-generated illustration of two women having a supportive conversation in a sunlit reading room."
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="social-science-copy">
+              <p className="category-label">{gbvPublication.venue}</p>
+              <h4>{gbvPublication.title}</h4>
+              <p className="social-science-description">{gbvPublication.description}</p>
+              <ExternalLink href={gbvPublication.link} className="button button-outline">Read the preprint</ExternalLink>
+            </div>
+          </article>
+        </section>
       </div>
 
       <dialog
