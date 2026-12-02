@@ -255,6 +255,8 @@ input { min-width: 0; }
   line-height: 1.57;
 }
 
+.hero-description strong { color: var(--navy); }
+
 .hero-links { margin-top: 1.15rem; gap: .45rem 1.2rem; }
 .hero-links .text-link { font-size: .94rem; }
 

@@ -59,8 +59,8 @@ const profile = {
   graduationDate: "Dec 2026",
   googleScholar: "https://scholar.google.com/citations?user=yOVk_hcAAAAJ&hl=en",
   orcid: "https://orcid.org/0009-0001-4006-6683",
-  shortBio:
-    "I solve technical problems and help people learn. As CTO at Ondiway, I designed and built the startup’s food delivery platform.",
+  openingLine: "A stuck campus door. A suspicious link. Dinner from a local restaurant.",
+  shortBio: "I’ve built tools for all three, including the delivery platform I designed as Ondiway’s CTO.",
 };
 
 const ondiwayUrl = "https://ondiway.com/";
@@ -777,7 +777,9 @@ function Hero() {
           </div>
           <h1 id="hero-title">{profile.name}</h1>
           <p className="hero-role">IT, software &amp; applied AI</p>
-          <p className="hero-description">{profile.shortBio}</p>
+          <p className="hero-description">
+            <strong>{profile.openingLine}</strong> {profile.shortBio}
+          </p>
           <div className="actions hero-actions">
             <a className="button button-primary" href="#projects">
               Explore my work <ArrowDown aria-hidden="true" size={17} />
