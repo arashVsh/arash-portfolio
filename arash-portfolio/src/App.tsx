@@ -1186,17 +1186,17 @@ function ContactSection() {
   return (
     <section id="contact" className="contact-section" tabIndex={-1} aria-labelledby="contact-heading">
       <div className="shell contact-inner">
-        <div>
+        <div className="contact-intro">
           <h2 id="contact-heading">Let’s talk.</h2>
           <p>I’m open to full-time roles across IT, including technical support, software development, cloud, cybersecurity, data, and applied AI. I can relocate across Canada.</p>
         </div>
         <div className="contact-methods">
           <a className="contact-email" href={"mailto:" + profile.email}><Mail size={19} aria-hidden="true" /> {profile.email}</a>
           <div className="actions">
-            <button className="button button-light" type="button" onClick={copyEmail}><Copy size={16} aria-hidden="true" /> Copy email</button>
+            <button className="button button-primary" type="button" onClick={copyEmail}><Copy size={16} aria-hidden="true" /> Copy email</button>
             <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
           </div>
-          <p className="copy-status" role="status">{copyStatus}</p>
+          <p className={copyStatus ? "copy-status" : "sr-only"} role="status">{copyStatus}</p>
         </div>
       </div>
     </section>
