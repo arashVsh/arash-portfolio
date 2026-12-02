@@ -672,10 +672,10 @@ const navItems = [
   { id: "about", label: "About" },
 ];
 
-const projectFilters = ["All work", "Software", "AI security", "Healthcare & research", "Social sites"] as const;
+const projectFilters = ["All work", "Software", "AI security", "Healthcare & research", "Social sciences"] as const;
 type WorkFilter = (typeof projectFilters)[number];
 
-const socialSitesHash = "#social-science";
+const socialSciencesHash = "#social-science";
 const featuredProjectCount = 6;
 const featuredPublicationCount = 5;
 
@@ -820,7 +820,7 @@ function Hero() {
   );
 }
 
-function SocialSitesPublication() {
+function SocialSciencesPublication() {
   return (
     <article id="social-science" className="social-science-feature" aria-labelledby="social-publication-title">
       <figure className="social-science-visual">
@@ -848,26 +848,26 @@ function SocialSitesPublication() {
 }
 
 function ProjectsSection() {
-  const [filter, setFilter] = useState<WorkFilter>(() => window.location.hash === socialSitesHash ? "Social sites" : "All work");
+  const [filter, setFilter] = useState<WorkFilter>(() => window.location.hash === socialSciencesHash ? "Social sciences" : "All work");
   const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState<Project | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const showSocialSites = filter === "Social sites";
+  const showSocialSciences = filter === "Social sciences";
 
   const matching = filter === "All work" ? projects : projects.filter((project) => project.category === filter);
   const visible = showAll ? matching : matching.slice(0, featuredProjectCount);
 
   useEffect(() => {
-    function openSocialSitesFromLink() {
-      if (window.location.hash !== socialSitesHash) return;
-      setFilter("Social sites");
+    function openSocialSciencesFromLink() {
+      if (window.location.hash !== socialSciencesHash) return;
+      setFilter("Social sciences");
       setShowAll(false);
       document.getElementById("projects")?.scrollIntoView();
     }
 
-    openSocialSitesFromLink();
-    window.addEventListener("hashchange", openSocialSitesFromLink);
-    return () => window.removeEventListener("hashchange", openSocialSitesFromLink);
+    openSocialSciencesFromLink();
+    window.addEventListener("hashchange", openSocialSciencesFromLink);
+    return () => window.removeEventListener("hashchange", openSocialSciencesFromLink);
   }, []);
 
   useEffect(() => {
@@ -877,9 +877,9 @@ function ProjectsSection() {
   function selectFilter(item: WorkFilter) {
     setFilter(item);
     setShowAll(false);
-    if (item === "Social sites") {
-      window.history.replaceState(window.history.state, "", socialSitesHash);
-    } else if (window.location.hash === socialSitesHash) {
+    if (item === "Social sciences") {
+      window.history.replaceState(window.history.state, "", socialSciencesHash);
+    } else if (window.location.hash === socialSciencesHash) {
       window.history.replaceState(window.history.state, "", "#projects");
     }
   }
@@ -897,12 +897,12 @@ function ProjectsSection() {
             ))}
           </div>
           <p className="result-count" aria-live="polite">
-            {showSocialSites ? "Showing 1 publication" : `Showing ${visible.length} of ${matching.length} projects`}
+            {showSocialSciences ? "Showing 1 publication" : `Showing ${visible.length} of ${matching.length} projects`}
           </p>
         </div>
 
         <div id="project-results">
-          {showSocialSites ? <SocialSitesPublication /> : (
+          {showSocialSciences ? <SocialSciencesPublication /> : (
             <div className="project-grid">
               {visible.map((project) => (
                 <article className="project-card" data-category={project.category} key={project.title}>
