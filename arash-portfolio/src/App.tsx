@@ -850,7 +850,7 @@ function ProjectsSection() {
 
         <div className="project-grid" id="project-results">
           {visible.map((project) => (
-            <article className="project-card" key={project.title}>
+            <article className="project-card" data-category={project.category} key={project.title}>
               <div className="project-visual">
                 <img className="project-image" {...project.image} width="960" height="480" loading="lazy" decoding="async" />
               </div>
@@ -885,16 +885,20 @@ function ProjectsSection() {
         <section id="social-science" className="social-science" aria-labelledby="social-science-heading" tabIndex={-1}>
           <h3 id="social-science-heading">Social science</h3>
           <article className="social-science-feature">
-            <div className="social-science-visual">
+            <figure className="social-science-visual">
               <img
-                src="/projects/social-science-gbv.jpg"
-                alt="AI-generated image of three women standing together with a sign that reads ‘End gender-based violence.’"
-                width="1200"
-                height="800"
+                src="/projects/dua-khalil-aswad.jpg"
+                alt="Du’a Khalil Aswad holding a bouquet of flowers."
+                width="329"
+                height="420"
                 loading="lazy"
                 decoding="async"
               />
-            </div>
+              <figcaption>
+                <ExternalLink href="https://www.amnesty.org.uk/knowledge-hub/all-resources/iraq-honour-killinga-teenage-girl-condemned-abhorrent/">Du’a Khalil Aswad</ExternalLink>
+                <span>c. 1989–2007</span>
+              </figcaption>
+            </figure>
             <div className="social-science-copy">
               <p className="category-label">{gbvPublication.venue}</p>
               <h4>{gbvPublication.title}</h4>
@@ -1163,7 +1167,7 @@ export default function App() {
       <div id="top">
         <SiteHeader />
         <main id="main" tabIndex={-1}>
-          <Hero />
+          <div className="hero-band"><Hero /></div>
           <ProjectsSection />
           <PublicationsSection />
           <ExperienceSection />
