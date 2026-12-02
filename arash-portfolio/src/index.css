@@ -178,7 +178,7 @@ input { min-width: 0; }
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(2rem, 7vw, 6.5rem);
+  gap: clamp(2.3rem, 4.3vw, 3.25rem) clamp(2rem, 7vw, 6.5rem);
 }
 
 .hero-content { min-width: 0; }
@@ -245,6 +245,7 @@ input { min-width: 0; }
 .hero-links .text-link { font-size: .83rem; }
 
 .portrait {
+  grid-area: 1 / 2;
   position: relative;
   isolation: isolate;
   display: flex;
@@ -296,8 +297,9 @@ input { min-width: 0; }
 
 .hero-facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: clamp(2.3rem, 4.3vw, 3.25rem);
+  grid-area: 2 / 1 / auto / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-self: start;
   border-block: 1px solid var(--line);
 }
 
@@ -318,11 +320,12 @@ input { min-width: 0; }
 .hero-facts dd {
   margin: .32rem 0 0;
   font-family: var(--serif);
-  font-size: clamp(1.3rem, 2.35vw, 1.95rem);
+  font-size: clamp(1.3rem, 2.05vw, 1.8rem);
   line-height: 1.05;
 }
 
 .hero-facts a { display: inline-flex; align-items: center; gap: .55rem; }
+.hero-facts a svg { flex-shrink: 0; }
 .hero-facts a:hover { color: var(--blue); }
 
 .section { padding-block: clamp(3.5rem, 6.35vw, 6rem); }
@@ -600,6 +603,10 @@ p.education-date { color: var(--blue); font-size: .74rem; font-weight: 650; }
   .mobile-nav a { display: flex; min-height: 2.75rem; align-items: center; justify-content: space-between; gap: .6rem; border-radius: .4rem; padding: .55rem .45rem; color: var(--blue); font-weight: 650; }
   .mobile-nav a:hover { background: var(--blue-wash); }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 1.7rem; }
+  .hero-facts, .portrait { grid-area: auto; }
+  .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-facts div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .hero-facts div:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .portrait { min-height: 0; align-items: center; padding: 1.35rem 1.8rem .8rem; }
   .portrait img { width: min(100%, 15.75rem); }
   .hero h1 { font-size: clamp(3.45rem, 11.55vw, 6.1rem); }
@@ -612,7 +619,6 @@ p.education-date { color: var(--blue); font-size: .74rem; font-weight: 650; }
 }
 
 @media (max-width: 485px) {
-  .hero-facts { grid-template-columns: 1.05fr .74fr 1.04fr; }
   .hero-facts div { padding-inline: .55rem; }
   .hero-facts dt { font-size: .59rem; letter-spacing: .06em; }
   .hero-facts dd { font-size: 1.24rem; }
@@ -627,6 +633,15 @@ p.education-date { color: var(--blue); font-size: .74rem; font-weight: 650; }
   .role-meta { margin-top: .22rem; }
   .role-meta svg { position: absolute; top: 1rem; right: .14rem; }
   .course-icon { display: none; }
+}
+
+@media (max-width: 360px) {
+  .hero-role { font-size: 1.85rem; }
+  .hero-actions { gap: .5rem; }
+  .hero-actions .button { padding-inline: .5rem; font-size: .78rem; }
+  .hero-links { gap: .4rem .75rem; }
+  .hero-links .text-link { font-size: .78rem; }
+  .hero-facts div { padding-block: .85rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

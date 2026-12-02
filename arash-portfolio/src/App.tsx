@@ -60,7 +60,7 @@ const profile = {
   googleScholar: "https://scholar.google.com/citations?user=yOVk_hcAAAAJ&hl=en",
   orcid: "https://orcid.org/0009-0001-4006-6683",
   shortBio:
-    "I research how machine learning systems fail and how to make them more reliable. As CTO at Ondiway, I designed and built the company’s food delivery platform.",
+    "I solve technical problems and help people learn. As CTO at Ondiway, I designed and built the startup’s food delivery platform.",
 };
 
 const ondiwayUrl = "https://ondiway.com/";
@@ -601,7 +601,7 @@ const experiences: Experience[] = [
     org: "Isfahan University of Technology",
     date: "Feb 2021 - Feb 2024",
     points: [
-      "Mentored over 400 students in AI, Embedded Systems, Data Structures, and C/C++/Python programming labs.",
+      "Mentored students in AI, embedded systems, data structures, and C/C++ and Python programming labs.",
       "Led tutorials, graded coursework, and supported algorithmic problem solving.",
     ],
   },
@@ -767,11 +767,11 @@ function Hero() {
       <div className="hero-grid">
         <div className="hero-content">
           <div className="availability-group">
-            <p className="availability"><span aria-hidden="true" /> Available for full-time roles</p>
+            <p className="availability"><span aria-hidden="true" /> Available for full-time IT roles</p>
             <p className="relocation"><MapPin aria-hidden="true" size={15} /> Open to relocation</p>
           </div>
           <h1 id="hero-title">{profile.name}</h1>
-          <p className="hero-role">Machine learning developer</p>
+          <p className="hero-role">IT, software &amp; applied AI</p>
           <p className="hero-description">{profile.shortBio}</p>
           <div className="actions hero-actions">
             <a className="button button-primary" href="#projects">
@@ -787,18 +787,30 @@ function Hero() {
             <ExternalLink href={profile.googleScholar}>Google Scholar</ExternalLink>
           </div>
         </div>
+        <dl className="hero-facts">
+          <div>
+            <dt>Research</dt>
+            <dd><a href="#publications">{publications.length} scientific papers <ArrowRight aria-hidden="true" size={16} /></a></dd>
+          </div>
+          <div>
+            <dt>Industry certifications</dt>
+            <dd>AWS, Microsoft, <span className="whitespace-nowrap">Google Cloud</span> &amp; CompTIA</dd>
+          </div>
+          <div>
+            <dt>Teaching</dt>
+            <dd>500+ students mentored</dd>
+          </div>
+          <div>
+            <dt>Expected graduation</dt>
+            <dd>MSc, {profile.graduationDate}</dd>
+          </div>
+        </dl>
         <figure className="portrait">
           <div className="portrait-ring" aria-hidden="true" />
           <img src="/profile.jpg" alt="Arash Vashagh" width="400" height="400" fetchPriority="high" />
           <figcaption><MapPin aria-hidden="true" size={15} /> {profile.location}</figcaption>
         </figure>
       </div>
-
-      <dl className="hero-facts">
-        <div><dt>Expected graduation</dt><dd>MSc, {profile.graduationDate}</dd></div>
-        <div><dt>Research</dt><dd><a href="#publications">{publications.length} papers <ArrowRight aria-hidden="true" size={16} /></a></dd></div>
-        <div><dt>Teaching</dt><dd>400+ students mentored</dd></div>
-      </dl>
     </section>
   );
 }
@@ -1105,7 +1117,7 @@ function ContactSection() {
       <div className="shell contact-inner">
         <div>
           <h2 id="contact-heading">Let’s talk.</h2>
-          <p>I’m open to full-time roles in machine learning, applied AI, cybersecurity, and software development, and to relocation across Canada.</p>
+          <p>I’m open to full-time roles across IT, including technical support, software development, cloud, cybersecurity, data, and applied AI. I can relocate across Canada.</p>
         </div>
         <div className="contact-methods">
           <a className="contact-email" href={"mailto:" + profile.email}><Mail size={19} aria-hidden="true" /> {profile.email}</a>
