@@ -726,6 +726,55 @@ p.education-date { color: var(--blue); font-size: .84rem; font-weight: 650; }
 .credential-details .text-link { margin-top: .35rem; }
 
 .about-section { --section-ink: #71314d; border-top: 1px solid #f0dce7; background: linear-gradient(130deg, #fff0ee, #f6edff 86%); }
+
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.15rem, 4vw, 3.1rem);
+  margin-bottom: 1.25rem;
+  border-radius: 1.15rem;
+  padding: clamp(1.35rem, 4.4vw, 3.5rem);
+  background: radial-gradient(ellipse at 7% 100%, #3659a5, transparent 62%), linear-gradient(115deg, #292878, #5e378b);
+  color: #fff;
+}
+
+.about-intro h3 {
+  font-family: var(--serif);
+  font-size: clamp(2.9rem, 6.15vw, 5.4rem);
+  font-weight: 400;
+  line-height: .92;
+  letter-spacing: -.025em;
+}
+
+.about-intro h3 em { display: block; margin-top: .14em; color: #c8f5e5; }
+
+.about-intro-copy p {
+  max-width: 31ch;
+  color: #faf4ff;
+  font-size: clamp(1.14rem, 2.05vw, 1.56rem);
+  line-height: 1.48;
+}
+
+.about-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: 1rem;
+}
+
+.about-traits li {
+  border-radius: 99rem;
+  padding: .38rem .75rem;
+  background: #dfe8ff;
+  color: #2a346c;
+  font-size: .92rem;
+  font-weight: 650;
+}
+
+.about-traits li:nth-child(2) { background: #d6f4e7; color: #20564d; }
+.about-traits li:nth-child(3) { background: #ffdfef; color: #743851; }
+
 .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
 .skill-group { border: 1px solid var(--tile-line); border-radius: .95rem; padding: 1.15rem; background: var(--tile-wash); }
 .skill-group > svg { color: var(--tile-ink); }
@@ -780,6 +829,7 @@ p.education-date { color: var(--blue); font-size: .84rem; font-weight: 650; }
   .hero-actions .button { padding-inline: .48rem; }
   .availability-group { margin-bottom: 1.05rem; }
   .experience-grid, .contact-inner { grid-template-columns: minmax(0, 1fr); }
+  .about-intro { grid-template-columns: minmax(0, 1fr); }
   .contact-methods { justify-self: start; }
 }
 

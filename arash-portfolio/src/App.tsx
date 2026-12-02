@@ -1126,9 +1126,18 @@ function AboutSection() {
   return (
     <section id="about" className="section about-section" tabIndex={-1} aria-labelledby="about-heading">
       <div className="shell">
-        <SectionHeading id="about-heading" title="About me">
-          <p>I’m a graduate researcher and team lead at the University of New Brunswick. My work spans adversarial machine learning, applied AI, software development, and university teaching.</p>
-        </SectionHeading>
+        <SectionHeading id="about-heading" title="About me" />
+        <div className="about-intro">
+          <h3>Curious by <em>default.</em></h3>
+          <div className="about-intro-copy">
+            <p>I’m always learning something new and happy to pick up whatever tools the work calls for.</p>
+            <ul className="about-traits" aria-label="A few words about me">
+              <li>Patient</li>
+              <li>Kind</li>
+              <li>Handsome :)</li>
+            </ul>
+          </div>
+        </div>
         <div id="skills" className="skills-grid">
           {skills.map(({ title, icon: Icon, items }) => (
             <article className="skill-group" key={title}>
